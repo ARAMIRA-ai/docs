@@ -1,0 +1,88 @@
+# CI/CD for the ARAMIRA.ai documentation, published at www.aramira.ai/docs/
+# (MkDocs Material). Same runners, image and deploy host as the website
+# (../web/.gitlab-ci.yml); only the target folder differs: <web root>/docs.
+
+stages:
+  - build
+  - deploy
+
+variables:
+  TARBALL_PREFIX: aramira-docs
+
+.build:
+  stage: build
+  image: pcr.teskalabs.com/python:3.13
+  tags: [docker]
+  before_script:
+    - python3 -m pip install -r requirements.txt
+  script:
+    # BUILD_TARGET: preprod | production. The preprod build points site_url at nwww.
+    - |
+      if [ "$BUILD_TARGET" = "preprod" ]; then
+        sed -i 's|^site_url: https://www.aramira.ai/docs/|site_url: https://nwww.aramira.ai/docs/|' mkdocs.yml
+      fi
+    - python3 -m mkdocs build
+    - tar czf "$TARBALL_PREFIX-$BUILD_TARGET.tar.gz" site
+  artifacts:
+    paths:
+      - "aramira-docs-*.tar.gz"
+    expire_in: 1 week
+
+.deploy:
+  stage: deploy
+  image: pcr.teskalabs.com/python:3.13
+  tags: [docker]
+  variables:
+    SSH_OPTS: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes"
+  before_script:
+    - apt install -y openssh-client
+    - chmod 600 "$SSH_PRIVATE_KEY"
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - STAGE_DIR="aramira-docs-stage-$BUILD_TARGET"
+  script:
+    - ssh $SSH_OPTS -i "$SSH_PRIVATE_KEY" "$DEPLOY_USER@$DEPLOY_HOST" -- "rm -rf '$STAGE_DIR' && mkdir -p '$STAGE_DIR'"
+    - cat "$TARBALL_PREFIX-$BUILD_TARGET.tar.gz" | ssh $SSH_OPTS -i "$SSH_PRIVATE_KEY" "$DEPLOY_USER@$DEPLOY_HOST" -- "tar xzf - -C '$STAGE_DIR'"
+    # site/* becomes the content of <web root>/docs/
+    - ssh $SSH_OPTS -i "$SSH_PRIVATE_KEY" "$DEPLOY_USER@$DEPLOY_HOST" -- "mkdir -p '$DEPLOY_DIR' && rsync -a --delay-updates --delete-after '$STAGE_DIR/site/' '$DEPLOY_DIR/'"
+
+# ------------------------------------------------------------ pre-production
+
+build:preprod:
+  extends: .build
+  variables:
+    BUILD_TARGET: preprod
+
+deploy:preprod:
+  extends: .deploy
+  needs: [build:preprod]
+  resource_group: docs-preprod
+  variables:
+    BUILD_TARGET: preprod
+    DEPLOY_DIR: /yarn-builder-shared/site-nwww-aramira/docs
+  environment:
+    name: preprod
+    url: https://nwww.aramira.ai/docs/
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ---------------------------------------------------------------- production
+
+build:production:
+  extends: .build
+  variables:
+    BUILD_TARGET: production
+  rules:
+    - if: $CI_COMMIT_BRANCH == "production"
+
+deploy:production:
+  extends: .deploy
+  needs: [build:production]
+  resource_group: docs-production
+  variables:
+    BUILD_TARGET: production
+    DEPLOY_DIR: /yarn-builder-shared/site-www-aramira/docs
+  environment:
+    name: production
+    url: https://www.aramira.ai/docs/
+  rules:
+    - if: $CI_COMMIT_BRANCH == "production"

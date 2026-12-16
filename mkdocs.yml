@@ -1,0 +1,62 @@
+site_name: ARAMIRA.ai documentation
+# Published at https://www.aramira.ai/docs/ (preprod: https://nwww.aramira.ai/docs/),
+# next to the website (../web). site_url sets the /docs/ base for canonical
+# links, the sitemap and the 404 page. Build: `mkdocs build` -> site/.
+site_url: https://www.aramira.ai/docs/
+docs_dir: docs
+copyright: "&copy; ARAMIRA.ai OÜ"
+
+theme:
+  name: material
+  # No Google Fonts request: system fonts, as the website self-hosts its own.
+  font: false
+  palette:
+    primary: teal
+    accent: teal
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+validation:
+  links:
+    anchors: warn
+    unrecognized_links: warn
+
+nav:
+  - Home: index.md
+  - Install:
+      - Overview and requirements: install/index.md
+      - Download the image: install/download.md
+      - VirtualBox: install/virtualbox.md
+      - Proxmox VE: install/proxmox.md
+      - Microsoft Azure: install/azure.md
+  - First run:
+      - Set up ARAMIRA.ai: first-run/setup.md
+      - Make a user an administrator: first-run/ai-admin.md
+      - First steps: first-run/first-steps.md
+      - Describe your infrastructure: first-run/infrastructure.md
+      - Network address and names: first-run/network-and-names.md
+  - Use ARAMIRA.ai:
+      - Overview: guide/index.md
+      - Conversations: guide/conversations.md
+      - Sandboxes: guide/sandboxes.md
+      - Shares: guide/shares.md
+      - Schedules: guide/schedules.md
+      - Library: guide/library.md
+      - Maintenance: guide/maintenance.md
+  - Use cases:
+      - What you can ask ARAMIRA.ai: use-cases/index.md
+      - Investigate a UniFi IP address conflict: use-cases/unifi-ip-address-conflict.md
+  - Reference:
+      - Network requirements: reference/network.md
+      - Troubleshooting: reference/troubleshooting.md
+
+extra:
+  homepage: https://www.aramira.ai/
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
