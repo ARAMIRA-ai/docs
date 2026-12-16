@@ -1,6 +1,6 @@
 # CI/CD for the ARAMIRA.ai documentation, published at www.aramira.ai/docs/
 # (MkDocs Material). Same runners, image and deploy host as the website
-# (../web/.gitlab-ci.yml); only the target folder differs: <web root>/docs.
+# (../web/.gitlab-ci.yml); only the target folder differs (own document root).
 
 stages:
   - build
@@ -42,7 +42,7 @@ variables:
   script:
     - ssh $SSH_OPTS -i "$SSH_PRIVATE_KEY" "$DEPLOY_USER@$DEPLOY_HOST" -- "rm -rf '$STAGE_DIR' && mkdir -p '$STAGE_DIR'"
     - cat "$TARBALL_PREFIX-$BUILD_TARGET.tar.gz" | ssh $SSH_OPTS -i "$SSH_PRIVATE_KEY" "$DEPLOY_USER@$DEPLOY_HOST" -- "tar xzf - -C '$STAGE_DIR'"
-    # site/* becomes the content of <web root>/docs/
+    # site/* becomes the content of DEPLOY_DIR (the docs site's own document root)
     - ssh $SSH_OPTS -i "$SSH_PRIVATE_KEY" "$DEPLOY_USER@$DEPLOY_HOST" -- "mkdir -p '$DEPLOY_DIR' && rsync -a --delay-updates --delete-after '$STAGE_DIR/site/' '$DEPLOY_DIR/'"
 
 # ------------------------------------------------------------ pre-production
@@ -58,7 +58,7 @@ deploy:preprod:
   resource_group: docs-preprod
   variables:
     BUILD_TARGET: preprod
-    DEPLOY_DIR: /yarn-builder-shared/site-nwww-aramira/docs
+    DEPLOY_DIR: /yarn-builder-shared/site-aramira-ndocs
   environment:
     name: preprod
     url: https://nwww.aramira.ai/docs/
@@ -80,7 +80,7 @@ deploy:production:
   resource_group: docs-production
   variables:
     BUILD_TARGET: production
-    DEPLOY_DIR: /yarn-builder-shared/site-www-aramira/docs
+    DEPLOY_DIR: /yarn-builder-shared/site-aramira-docs
   environment:
     name: production
     url: https://www.aramira.ai/docs/

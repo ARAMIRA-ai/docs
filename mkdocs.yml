@@ -31,6 +31,7 @@ nav:
       - Download the image: install/download.md
       - VirtualBox: install/virtualbox.md
       - Proxmox VE: install/proxmox.md
+      - QEMU/KVM: install/qemu-kvm.md
       - Microsoft Azure: install/azure.md
   - First run:
       - Set up ARAMIRA.ai: first-run/setup.md
