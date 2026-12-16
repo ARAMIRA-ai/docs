@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{#- Page title: the home page's title equals site_name, so show it once
+    (Material would render "X - X"). Other pages: "Page - site_name". -#}
+{% block htmltitle %}
+  {%- if page.is_homepage or page.title == config.site_name -%}
+    <title>{{ config.site_name }}</title>
+  {%- elif page.meta and page.meta.title -%}
+    <title>{{ page.meta.title }} - {{ config.site_name }}</title>
+  {%- elif page.title -%}
+    <title>{{ page.title | striptags }} - {{ config.site_name }}</title>
+  {%- else -%}
+    <title>{{ config.site_name }}</title>
+  {%- endif -%}
+{% endblock %}
+
+{#- Link previews (Open Graph / Twitter). The share image is the website's
+    (../web/static/img/og-aramira.png, 1200x630); absolute URL, because the
+    platforms that read it do not resolve relative ones. -#}
+{% block extrahead %}
+  {%- set og_title = config.site_name if (page.is_homepage or page.title == config.site_name) else ((page.meta.title if page.meta and page.meta.title else page.title | striptags) ~ " - " ~ config.site_name) -%}
+  {%- set og_desc = page.meta.description if page.meta and page.meta.description else config.site_description -%}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARAMIRA.ai">
+  <meta property="og:title" content="{{ og_title }}">
+  {% if og_desc %}<meta property="og:description" content="{{ og_desc }}">{% endif %}
+  {% if page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://www.aramira.ai/static/img/og-aramira.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ARAMIRA.ai">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}

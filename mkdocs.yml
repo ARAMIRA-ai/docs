@@ -4,10 +4,12 @@ site_name: ARAMIRA.ai documentation
 # links, the sitemap and the 404 page. Build: `mkdocs build` -> site/.
 site_url: https://www.aramira.ai/docs/
 docs_dir: docs
+site_description: Install, set up and run ARAMIRA.ai, the AIOps agent that runs in your own infrastructure.
 copyright: "&copy; ARAMIRA.ai OÜ"
 
 theme:
   name: material
+  custom_dir: overrides
   # No Google Fonts request: system fonts, as the website self-hosts its own.
   font: false
   palette:
