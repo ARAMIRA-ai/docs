@@ -1,1 +1,1 @@
-requirements.txtmkdocs-material>=9.5
+mkdocs-material>=9.5
