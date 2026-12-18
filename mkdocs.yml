@@ -20,7 +20,7 @@ copyright: "&copy; ARAMIRA.ai OÜ"
 theme:
   name: material
   custom_dir: overrides
-  # No Google Fonts request: system fonts, as the website self-hosts its own.
+  # No Google Fonts request: Inter is self-hosted, see assets/stylesheets/aramira.css.
   font: false
   palette:
     primary: teal
@@ -64,6 +64,9 @@ nav:
   - Reference:
       - Network requirements: reference/network.md
       - Troubleshooting: reference/troubleshooting.md
+
+extra_css:
+  - assets/stylesheets/aramira.css
 
 extra:
   homepage: https://www.aramira.ai/
