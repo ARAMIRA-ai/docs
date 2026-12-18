@@ -22,7 +22,8 @@ After phase 1, `http://<address>/` only redirects to `https://<access URL>/`.
 
 - The VM is running and you have its address. See the guide for your
   platform: [VirtualBox](../install/virtualbox.md),
-  [Proxmox VE](../install/proxmox.md) or [Microsoft Azure](../install/azure.md).
+  [Proxmox VE](../install/proxmox.md), [QEMU/KVM](../install/qemu-kvm.md) or
+  [Microsoft Azure](../install/azure.md).
 - The address is stable, or will be made stable before users get it. ARAMIRA.ai
   records the address you set up with as its access URL. See
   [Network address and names](network-and-names.md).

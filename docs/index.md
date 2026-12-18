@@ -17,7 +17,8 @@ image, start it on your hypervisor, and finish the setup in a web browser.
 1. [Check the requirements and choose a platform](install/index.md)
 2. [Download the image](install/download.md)
 3. Create the virtual machine on your platform: [VirtualBox](install/virtualbox.md),
-   [Proxmox VE](install/proxmox.md) or [Microsoft Azure](install/azure.md)
+   [Proxmox VE](install/proxmox.md), [QEMU/KVM](install/qemu-kvm.md) or
+   [Microsoft Azure](install/azure.md)
 4. [Run the setup wizard and invite your users](first-run/setup.md)
 5. [Take your first steps](first-run/first-steps.md) and see
    [what you can ask ARAMIRA.ai](use-cases/index.md)

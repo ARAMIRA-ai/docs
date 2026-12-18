@@ -27,7 +27,8 @@ shutdown, and bookmarks then break. Fix it in one of two ways:
 
 - **Reserve the address on your DHCP server (recommended).** Bind the VM's MAC
   address to a fixed IP address. Nothing changes inside the VM. Find the MAC
-  with `qm config <vmid> | grep net0` on Proxmox VE, or
+  with `qm config <vmid> | grep net0` on Proxmox VE, in the start script on
+  QEMU/KVM (`MAC=`), or
   `VBoxManage showvminfo <vm> --machinereadable | grep '^macaddress1='` on
   VirtualBox.
 - **On Microsoft Azure,** the VM keeps its private address, and the
@@ -131,8 +132,9 @@ you deploy the second.
 ## Console access
 
 The VM's console is always available through your platform: the VM window in
-VirtualBox, **Console** in the Proxmox VE web interface, or **Serial console**
-in the Azure portal.
+VirtualBox, **Console** in the Proxmox VE web interface, the serial console
+socket on QEMU/KVM (`nc -U serial.sock`), or **Serial console** in the Azure
+portal.
 
 You sign in to the console as **`tladmin`**, the operating system's
 administrator account. Keep its password safe: it gives full administrative

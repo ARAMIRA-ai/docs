@@ -9,7 +9,6 @@ site_description: Install, set up and run ARAMIRA.ai, the AIOps agent that runs 
 # `mkdocs build`, so they never reach www.aramira.ai/docs/. Remove a line
 # here (and add the page back to nav) once the page is complete.
 draft_docs: |
-  install/qemu-kvm.md
   guide/maintenance.md
 
 hooks:
@@ -43,6 +42,7 @@ nav:
       - Download the image: install/download.md
       - VirtualBox: install/virtualbox.md
       - Proxmox VE: install/proxmox.md
+      - QEMU/KVM: install/qemu-kvm.md
       - Microsoft Azure: install/azure.md
   - First run:
       - Set up ARAMIRA.ai: first-run/setup.md

@@ -22,12 +22,13 @@ steps:
 |---|---|---|
 | Oracle VirtualBox | Trying ARAMIRA.ai on a workstation (Windows, macOS on Intel, Linux) | [VirtualBox](virtualbox.md) |
 | Proxmox VE | Running ARAMIRA.ai on your own server | [Proxmox VE](proxmox.md) |
+| QEMU/KVM | Running ARAMIRA.ai on a Linux server without a virtualization platform | [QEMU/KVM](qemu-kvm.md) |
 | Microsoft Azure | Running ARAMIRA.ai in the cloud, without downloading the image | [Microsoft Azure](azure.md) |
 
 If you use another platform, contact [support@aramira.ai](mailto:support@aramira.ai).
 More guides are on the way.
 
-<!-- TODO: add QEMU/KVM here when install/qemu-kvm.md leaves draft_docs. Further platforms (VMware, Hyper-V) as guides are added. -->
+<!-- TODO: further platforms (VMware, Hyper-V) as guides are added. -->
 
 ## The image
 
@@ -65,7 +66,7 @@ the VM.
 | CPU features | AVX | AVX |
 
 The CPU must support **AVX**. ARAMIRA.ai does not start without it. On Proxmox VE
-the guide sets the CPU type to `host` for this reason. Current Azure VM sizes
+and QEMU/KVM the guides set the CPU type to `host` for this reason. Current Azure VM sizes
 have AVX. On VirtualBox the VM
 normally gets the host's AVX support without any setting; see
 [Troubleshooting](../reference/troubleshooting.md#virtualbox) if it does not.

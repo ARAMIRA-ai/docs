@@ -19,7 +19,7 @@ docs/   (~/Workspace/aramira/docs, next to the website in ../web)
     │   ├── virtualbox.md
     │   ├── proxmox.md
     │   ├── azure.md
-    │   └── qemu-kvm.md      DRAFT (not published)
+    │   └── qemu-kvm.md
     ├── first-run/       what happens after the VM boots
     │   ├── setup.md         administrator setup, then users
     │   ├── ai-admin.md      give a user the ai-admin role, edit the Library

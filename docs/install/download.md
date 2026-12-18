@@ -8,8 +8,8 @@ description: Download the ARAMIRA.ai VHD image and check it against its SHA-256 
 The image is a single file of about 62 GiB, `aramira.vhd`. Download it to the
 machine that will run the VM.
 
-On Proxmox VE, download the image on the node itself, as the
-[Proxmox VE guide](proxmox.md) shows. On Microsoft Azure you do not download it
+On Proxmox VE and QEMU/KVM, download the image on the server itself, as the
+[Proxmox VE](proxmox.md) and [QEMU/KVM](qemu-kvm.md) guides show. On Microsoft Azure you do not download it
 at all: the [Azure guide](azure.md) copies it straight into your storage account.
 
 ## Where to get it
