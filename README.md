@@ -18,10 +18,16 @@ docs/   (~/Workspace/aramira/docs, next to the website in ../web)
     │   ├── download.md      download and check the checksum
     │   ├── virtualbox.md
     │   ├── proxmox.md
-    │   └── azure.md
+    │   ├── azure.md
+    │   └── qemu-kvm.md      DRAFT (not published)
     ├── first-run/       what happens after the VM boots
     │   ├── setup.md         administrator setup, then users
+    │   ├── ai-admin.md      give a user the ai-admin role, edit the Library
+    │   ├── first-steps.md   what to do after setup
+    │   ├── infrastructure.md  DRAFT: infra.md and access for the agent
     │   └── network-and-names.md
+    ├── guide/           DRAFT: one page per Mission Control menu area
+    ├── use-cases/       example conversations (what to ask ARAMIRA.ai)
     └── reference/
         ├── network.md
         └── troubleshooting.md
@@ -45,11 +51,21 @@ mkdocs serve          # local preview on http://127.0.0.1:8000/docs/
 mkdocs build          # static site in site/ (not committed)
 ```
 
-`.gitlab-ci.yml` builds `site/` and rsyncs it into the `docs/` subfolder of the
-website's web root (`/yarn-builder-shared/site-nwww-aramira/docs` on the default
-branch, `site-www-aramira/docs` on `production`). The website's own deploy
-(`../web/.gitlab-ci.yml`) excludes `/docs/` from its `--delete-after`, so the
-two deploy independently.
+`.gitlab-ci.yml` builds `site/` and rsyncs it into the docs' own document root
+(`/yarn-builder-shared/site-aramira-ndocs` on the default branch,
+`/yarn-builder-shared/site-aramira-docs` on `production`). NGINX serves it at
+`/docs/` with an `alias`. CI variables: `SSH_PRIVATE_KEY` (File),
+`DEPLOY_HOST`, `DEPLOY_USER`.
+
+Unfinished pages are listed under `draft_docs` in `mkdocs.yml`: `mkdocs serve`
+shows them, `mkdocs build` leaves them out. `hooks/strip_todo.py` removes
+`<!-- TODO -->` notes from the published HTML.
+
+### Adding a platform guide
+
+Write `docs/install/<platform>.md`, add it to `nav`, then update every place
+that lists platforms: the table in `docs/install/index.md#choose-a-platform`,
+step 3 on `docs/index.md`, and "Before you start" in `docs/first-run/setup.md`.
 
 ## Adding a new input
 

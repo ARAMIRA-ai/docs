@@ -100,12 +100,21 @@ likely cause, the fix, and how urgent it is. Event severity 8 is high on the
 CEF scale, but the real impact depends on what the two devices are: a conflict
 with a gateway or a server is urgent, a conflict between two phones is not.
 
-<!-- TODO: Assumptions to confirm with Ales before publishing:
-  - Which data ARAMIRA.ai can reach in this scenario: UniFi syslog/CEF ingested
-    into LogMan.io? UniFi Network API (client list, DHCP leases, switch MAC
-    table)? Only the pasted event? The investigation steps above are written as
-    "what a good investigation looks for", not as product capabilities.
-  - Whether ARAMIRA.ai can search past events (history in step 3) out of the box.
-  - Whether SWORP is a UniFi console or a switch in the real example.
-  - Ideally replace this sketch with a real (redacted) answer from ARAMIRA.ai.
--->
+## What the agent can reach
+
+What the agent can look at depends on what you connected:
+
+- **Out of the box**, the agent has the event you pasted, its own knowledge,
+  and public documentation it can fetch from the web, for example the UniFi
+  documentation. It cannot search past events: ARAMIRA.ai does not collect
+  logs itself.
+- **With TeskaLabs LogMan.io connected**, the agent can search the history of
+  events (step 3) in LogMan.io. This needs a LogMan.io API key in the `lmio`
+  share, see [API keys](../first-run/infrastructure.md#api-keys).
+- **With access to your UniFi controller or devices**, the agent can look up
+  clients, DHCP leases and switch tables (step 2) itself. This needs
+  credentials you provide; ARAMIRA.ai has no built-in UniFi integration.
+
+Without these, the agent tells you what to check and you run the checks.
+
+<!-- TODO (Ales): whether SWORP is a UniFi console or a switch in the real example; ideally replace the sketch above with a real (redacted) answer from ARAMIRA.ai. -->

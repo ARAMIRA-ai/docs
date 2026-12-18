@@ -20,8 +20,9 @@ After phase 1, `http://<address>/` only redirects to `https://<access URL>/`.
 
 ## Before you start
 
-- The VM is running and you have its address. See the guide for
-  [VirtualBox](../install/virtualbox.md) or [Proxmox VE](../install/proxmox.md).
+- The VM is running and you have its address. See the guide for your
+  platform: [VirtualBox](../install/virtualbox.md),
+  [Proxmox VE](../install/proxmox.md) or [Microsoft Azure](../install/azure.md).
 - The address is stable, or will be made stable before users get it. ARAMIRA.ai
   records the address you set up with as its access URL. See
   [Network address and names](network-and-names.md).
@@ -195,7 +196,7 @@ user.
    menu, which only administrators see. See [Roles and tenants](#roles-and-tenants)
    and, for the click path, [Make a user an ARAMIRA.ai administrator](ai-admin.md#assign-the-ai-admin-role).
 
-<!-- TODO: exact steps (and a screenshot) for assigning a role in Auth & Roles. Link the SMTP configuration how-to once it exists. -->
+<!-- TODO: link the SMTP configuration how-to once it exists. -->
 
 ### Roles and tenants
 
@@ -261,6 +262,8 @@ up the agent personality**. Tell your users to do it after their first sign-in.
 Give users the access URL, `https://<access URL>/`, and their password reset
 link. After they set their password and sign in, they set up their own agent
 personality from the Get started panel.
+
+Then continue with [First steps with ARAMIRA.ai](first-steps.md).
 
 ## Why a private window
 

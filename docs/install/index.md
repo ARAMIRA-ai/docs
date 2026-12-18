@@ -10,14 +10,24 @@ steps:
 
 1. **Download** the disk image and check its checksum. See
    [Download the image](download.md).
-2. **Create a VM** around that disk on your hypervisor:
-   [VirtualBox](virtualbox.md), [Proxmox VE](proxmox.md) or
-   [Microsoft Azure](azure.md).
+2. **Create a VM** around that disk on your platform. See
+   [Choose a platform](#choose-a-platform) below.
 3. **Start the VM** and read its network address from the console.
 4. **Open that address in a browser** and run the one-time setup. See
    [Set up ARAMIRA.ai](../first-run/setup.md).
 
-<!-- TODO: list further platforms here as guides are added (VMware, Hyper-V, cloud). -->
+## Choose a platform
+
+| Platform | Typical use | Guide |
+|---|---|---|
+| Oracle VirtualBox | Trying ARAMIRA.ai on a workstation (Windows, macOS on Intel, Linux) | [VirtualBox](virtualbox.md) |
+| Proxmox VE | Running ARAMIRA.ai on your own server | [Proxmox VE](proxmox.md) |
+| Microsoft Azure | Running ARAMIRA.ai in the cloud, without downloading the image | [Microsoft Azure](azure.md) |
+
+If you use another platform, contact [support@aramira.ai](mailto:support@aramira.ai).
+More guides are on the way.
+
+<!-- TODO: add QEMU/KVM here when install/qemu-kvm.md leaves draft_docs. Further platforms (VMware, Hyper-V) as guides are added. -->
 
 ## The image
 
@@ -41,7 +51,7 @@ the VM.
 - A 64-bit Intel or AMD (x86-64) host with hardware virtualization enabled.
   Windows, macOS on Intel and Linux hosts all work. Arm hosts, including Macs
   with Apple silicon, cannot run the image at this moment.
-- One of the supported platforms: VirtualBox, Proxmox VE or Microsoft Azure.
+- One of the [supported platforms](#choose-a-platform).
 - Free disk space for the VM disk (see below). On VirtualBox, the downloaded
   image needs about 62 GiB more until you delete it.
 
@@ -55,7 +65,8 @@ the VM.
 | CPU features | AVX | AVX |
 
 The CPU must support **AVX**. ARAMIRA.ai does not start without it. On Proxmox VE
-the guide sets the CPU type to `host` for this reason. On VirtualBox the VM
+the guide sets the CPU type to `host` for this reason. Current Azure VM sizes
+have AVX. On VirtualBox the VM
 normally gets the host's AVX support without any setting; see
 [Troubleshooting](../reference/troubleshooting.md#virtualbox) if it does not.
 
@@ -89,7 +100,8 @@ disk at 62 GiB while you install, and grow it afterwards.
 - The download link and the SHA-256 checksum of the image, from your ARAMIRA.ai
   welcome email.
 - The API key for the AI inference service (`ai.logman.io`). Your welcome
-  email contains a secure link to it. You enter it during setup.
+  email contains a secure link to it. You enter it right after the setup
+  wizard, in the **Connect AI models** step.
 
 ## Two rules worth knowing up front
 

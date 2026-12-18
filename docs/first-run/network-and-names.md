@@ -30,6 +30,9 @@ shutdown, and bookmarks then break. Fix it in one of two ways:
   with `qm config <vmid> | grep net0` on Proxmox VE, or
   `VBoxManage showvminfo <vm> --machinereadable | grep '^macaddress1='` on
   VirtualBox.
+- **On Microsoft Azure,** the VM keeps its private address, and the
+  [Azure guide](../install/azure.md) gives it a stable DNS name
+  (`<label>.<region>.cloudapp.azure.com`). Use that name as the access URL.
 - **For a VirtualBox host-only trial,** take the address out of the dynamic range
   of VirtualBox's own DHCP server with `VBoxManage dhcpserver modify`.
 
@@ -49,7 +52,7 @@ enter it as the **Access URL** in the [setup wizard](setup.md#phase-1-run-the-se
 After setup, the access URL is part of the site configuration, kept in
 ARAMIRA.ai's **Library** in the `/Site/` folder.
 
-<!-- TODO: link the how-to for changing the access URL in /Site/ once it exists. -->
+<!-- TODO: how-to for changing the access URL after setup. From code: PUBLIC_URL in /Site/model.yaml, then `cd /opt/site && ./gov.sh up` and `docker exec nginx-1 nginx -s reload`; the setup wizard comes back on every boot while the marker comment "# Change the default public URL to a custom domain." is still in the file. Needs a tested procedure before publishing. -->
 
 Check from a user's machine:
 
@@ -147,7 +150,9 @@ console asks you to choose one:
 
 You are then signed in. From now on, sign in with `tladmin` and this password.
 
-<!-- TODO: password rules (minimum length, complexity), if any. -->
+The usual Ubuntu password rules apply; ARAMIRA.ai adds none of its own.
+SSH is off on a new VM, so until you [turn it on](#ssh-access), `tladmin` can
+only sign in on the console.
 
 ### Change the tladmin password later
 
@@ -193,7 +198,7 @@ Azure, add it to the VM's network security group, limited to your own IP).
 **To turn SSH off again:**
 
 ```bash
-sudo systemctl disable --now ssh.service
+sudo systemctl disable --now ssh.service ssh.socket
 ```
 
 ### Use an SSH key instead of the password (recommended)

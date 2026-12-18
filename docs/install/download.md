@@ -9,7 +9,8 @@ The image is a single file of about 62 GiB, `aramira.vhd`. Download it to the
 machine that will run the VM.
 
 On Proxmox VE, download the image on the node itself, as the
-[Proxmox VE guide](proxmox.md) shows.
+[Proxmox VE guide](proxmox.md) shows. On Microsoft Azure you do not download it
+at all: the [Azure guide](azure.md) copies it straight into your storage account.
 
 ## Where to get it
 
@@ -69,5 +70,4 @@ download it again. Do not use a file whose checksum does not match.
 
 ## Next step
 
-Create the VM on [VirtualBox](virtualbox.md) or [Proxmox VE](proxmox.md).
-On [Microsoft Azure](azure.md) you do not need to download the image at all.
+Create the VM on your platform. See [Choose a platform](index.md#choose-a-platform).

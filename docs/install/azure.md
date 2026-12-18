@@ -14,7 +14,7 @@ This guide uses the Azure CLI (`az`). Run it from
 [Azure Cloud Shell](https://shell.azure.com) or any computer with the Azure CLI
 installed and signed in (`az login`).
 
-<!-- TODO: confirm the image has been booted on Azure (Hyper-V drivers, network interface naming, no Azure agent needed). -->
+<!-- TODO: code review (Dec 2026): Hyper-V drivers are in the image (dracut 90-azure.conf), no Azure agent, cloud-init removed. Still to confirm by a real boot on Azure (network interface naming). -->
 
 ## Choose your values
 

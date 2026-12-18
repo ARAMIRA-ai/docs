@@ -12,9 +12,21 @@ if you are new.
 | Page | Menu | What it covers |
 |---|---|---|
 | [Conversations](conversations.md) | AI > Conversations | Start conversations with the AI agent and find earlier ones. |
-| [Sandboxes](sandboxes.md) | AI > Sandboxes | What sandboxes are and how to use them. |
-| [Shares](shares.md) | AI > Shares | What shares are and how to use them. |
-| [Schedules](schedules.md) | AI > Schedules | What schedules are and how to use them. |
-| [Library](library.md) | Library | The Library: files that shape how ARAMIRA.ai behaves, and how to edit them. |
-| [Maintenance](maintenance.md) | Maintenance | Maintenance tools for administrators. |
+| [Sandboxes](sandboxes.md) | AI > Sandboxes | The agent's own Linux workspace: files, network, lifetime. |
+| [Shares](shares.md) | AI > Shares | Persistent folders for files, facts and API keys. |
+| [Schedules](schedules.md) | AI > Schedules | Let the agent do work later or repeatedly. |
+| [Memory and facts](memory.md) | AI > Shares > facts | What the agent remembers between conversations, and how to correct it |
+| [Library](library.md) | Library | The files that shape how ARAMIRA.ai behaves, and how to edit them. |
 | [Make a user an administrator](../first-run/ai-admin.md) | Auth & Roles | Users, roles and the `ai-admin` role |
+
+## Who sees what
+
+ARAMIRA.ai is built for a team. Most things belong to the whole organisation
+(tenant), not to one person:
+
+| Shared with everyone in your organisation | Only yours |
+|---|---|
+| Conversations (unless you choose **Only me**) | Private conversations |
+| Sandboxes, shares and scheduled tasks | Your agent personality |
+| Facts the agent remembers | Library changes you have not promoted |
+

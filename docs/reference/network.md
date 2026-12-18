@@ -17,22 +17,33 @@ Use this page to configure firewalls around the ARAMIRA.ai VM.
 
 ## Outbound: ARAMIRA.ai to the internet
 
-Outbound connections use **HTTPS on TCP port 443**; only Ubuntu updates also
-use HTTP on TCP port 80. Allow these hosts:
+The VM connects out over **HTTPS on TCP port 443**. Only the Ubuntu package
+mirrors use plain **HTTP on TCP port 80**. Allow these hosts:
 
-| Purpose | Hosts |
-|---|---|
-| AI inference | `ai.logman.io` |
-| ARAMIRA.ai software (container images) | `docker.teskalabs.com`, `pcr.teskalabs.com`, `rcr.teskalabs.com` |
-| Third-party container images | `registry-1.docker.io`, `auth.docker.io`, `production.cloudflare.docker.com`, `docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com`, `download.docker.com` |
-| Web application updates | `asabwebui.z16.web.core.windows.net`, `webappsreg.z6.web.core.windows.net`, `webappsreg-secondary.z6.web.core.windows.net` |
-| Content updates | `libsreg.z6.web.core.windows.net`, `libsreg-secondary.z6.web.core.windows.net`, `lmio.blob.core.windows.net` |
-| Operating system updates (TCP 443 and 80) | `archive.ubuntu.com`, `security.ubuntu.com` |
+| Purpose | Hosts | Port |
+|---|---|---|
+| AI inference | `ai.logman.io` | 443 |
+| ARAMIRA.ai software (container images) | `docker.teskalabs.com`, `pcr.teskalabs.com` | 443 |
+| Web application updates | `webappsreg.z6.web.core.windows.net`, `webappsreg-secondary.z6.web.core.windows.net` | 443 |
+| Content and Library updates | `libsreg.z6.web.core.windows.net`, `libsreg-secondary.z6.web.core.windows.net` | 443 |
+| Docker Engine updates | `download.docker.com` | 443 |
+| Operating system updates | `archive.ubuntu.com`, `cz.archive.ubuntu.com`, `sk.archive.ubuntu.com`, `at.archive.ubuntu.com` | 80 |
+| Operating system security updates | `security.ubuntu.com` | 80 |
 
-ARAMIRA.ai needs a direct connection to these hosts. Outbound proxy servers are
-not supported yet; support is planned for a future release.
+ARAMIRA.ai needs a direct connection to these hosts. The VM itself cannot use
+an outbound proxy server yet; support is planned for a future release.
 
-<!-- TODO: confirm this list for ARAMIRA.ai (it is taken from the LogMan.io networking page). Document proxy configuration once supported. -->
+<!-- TODO (Ales): list confirmed from the product code (Dec 2026). Removed rcr.teskalabs.com, the Docker Hub hosts, asabwebui.z16... and lmio.blob... (not used by the shipped VM). The asab-maestro-library descriptors were not reviewed: confirm no image there comes from Docker Hub. -->
+
+### What the agent itself connects to
+
+The hosts above are what the VM needs to run and stay up to date. When the
+agent works for you, its sandboxes also connect to the systems you point it
+at: for example your servers over SSH (TCP 22), the web APIs of your tools,
+or web pages it reads. Allow those connections from the VM's address as well,
+in line with what you want ARAMIRA.ai to reach. See
+[Describe your infrastructure](../first-run/infrastructure.md) for how to give
+the agent access.
 
 ## Basic network services
 
@@ -44,4 +55,4 @@ The VM also needs the usual services of your network:
 | DNS | UDP/TCP 53 | Resolving the hosts above |
 | NTP | UDP 123 | Keeping the clock right; certificates and sign-in depend on it |
 
-<!-- TODO: confirm NTP servers used by default, and that DNS/NTP go to the servers given by DHCP. -->
+<!-- TODO (Ales): NTP and DNS come from the Ubuntu base image (netplan, timesyncd), not from product code; confirm defaults and DHCP use. -->
