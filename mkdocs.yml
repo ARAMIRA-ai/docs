@@ -63,6 +63,7 @@ nav:
       - Investigate a UniFi IP address conflict: use-cases/unifi-ip-address-conflict.md
   - Reference:
       - Network requirements: reference/network.md
+      - Expand the disk: reference/storage.md
       - Troubleshooting: reference/troubleshooting.md
 
 extra_css:
