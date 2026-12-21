@@ -1,6 +1,6 @@
 ---
 title: Expand the disk
-description: Give ARAMIRA.ai more space when /data/hdd fills up: grow the virtual disk on the hypervisor, then add a partition, a physical volume, volume group space and filesystem space from inside the VM.
+description: Give ARAMIRA.ai more space when /data/hdd fills up; grow the virtual disk on the hypervisor, then add a partition, a physical volume, volume group space and filesystem space from inside the VM.
 ---
 
 # Expand the disk
