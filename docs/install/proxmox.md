@@ -14,7 +14,7 @@ interface.
 Set these once in the shell you use for the rest of the guide:
 
 ```bash
-URL='<download link>'      # from the portal, Overview > Get started
+URL='<download link>'      # portal, Get started: right-click Download the VM, copy link
 SHA256='<checksum>'        # shown next to the link
 VMID=900                   # a free VM ID; `pvesh get /cluster/nextid` suggests one
 VMNAME=aramira             # the VM's name in Proxmox (any name you like)

@@ -19,7 +19,7 @@ installed and signed in (`az login`).
 ## Choose your values
 
 ```bash
-URL='<download link>'          # from the portal, Overview > Get started
+URL='<download link>'          # portal, Get started: right-click Download the VM, copy link
 RG=aramira-rg                  # resource group (created below)
 LOCATION=westeurope            # Azure region
 STORAGE=aramira$RANDOM         # storage account name: 3-24 lower-case letters and digits, globally unique

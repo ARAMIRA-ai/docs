@@ -20,7 +20,7 @@ ARAMIRA.ai up, are the same.
 
 - An x86-64 host. Macs with Apple silicon cannot run ARAMIRA.ai at this moment.
 - VirtualBox 7 installed from [virtualbox.org](https://www.virtualbox.org/wiki/Downloads).
-- The image downloaded and its checksum checked. See
+- The image downloaded, renamed to `aramira.vhd` and its checksum checked. See
   [Download the image](download.md).
 - On **Windows**, Hyper-V should be off. When Hyper-V, WSL 2 or Windows
   "Virtual Machine Platform" is enabled, VirtualBox runs much slower and may

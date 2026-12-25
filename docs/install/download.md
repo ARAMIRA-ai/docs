@@ -29,7 +29,9 @@ released, it gets a new link and a new checksum.
 ## Download
 
 **In a browser:** open the link and save the file. Make sure the drive you save
-to has at least 62 GiB free.
+to has at least 62 GiB free. Your browser saves the file under the name of its
+version, for example `aramira-vm-261225.vhd`. Rename it to `aramira.vhd`, the
+name that the commands on this page and in the install guides use.
 
 **On the command line** (Linux, macOS, and Windows 10 or later, where `curl` is
 built in):
@@ -37,6 +39,10 @@ built in):
 ```bash
 curl -fL -C - -o aramira.vhd "<download link>"
 ```
+
+To get the link for the command, right-click **Download the VM** in the portal
+and copy the link address. The command saves the file as `aramira.vhd` straight
+away.
 
 `-C -` resumes an interrupted download: if it stops, run the same command again
 and it continues where it left off. A browser download that fails part-way
