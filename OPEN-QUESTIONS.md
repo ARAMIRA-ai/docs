@@ -29,6 +29,13 @@ lists them. Updated 25 Dec 2026.
 
 ## Pages and how-tos still to write
 
+- **Reinstall the VM without losing data** (queued by Ales 25 Dec 2026).
+  Ales is preparing the input; write it from that, nothing before.
+- **Create your own skill** (queued by Ales 25 Dec 2026): a user or admin
+  writes a new skill for the agent. Needs from Ales: where skills live in the
+  Library and the files a skill needs (with a minimal example), who may create
+  one (role, Library layer), how the agent picks up a new or changed skill,
+  and how to test it.
 - **Tenants and admin functions**: add a tenant, give a user access to a
   second tenant and switch tenants, and what the other screens under
   Auth & Roles and Maintenance do. Needs a session with Ales.
