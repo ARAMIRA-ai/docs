@@ -13,6 +13,7 @@ draft_docs: |
 
 hooks:
   - hooks/strip_todo.py
+  - hooks/last_updated.py
 
 copyright: "&copy; ARAMIRA.ai OÜ"
 

@@ -5,18 +5,25 @@ description: What the ARAMIRA.ai virtual machine needs and how the installation 
 
 # Install ARAMIRA.ai
 
-ARAMIRA.ai ships as a single virtual machine disk image. Installing it takes four
+ARAMIRA.ai ships as a single virtual machine disk image. Installing it takes five
 steps:
 
-1. **Download** the disk image and check its checksum. See
+1. **Create your free account** in the [ARAMIRA.ai portal](https://www.aramira.ai/portal/). Enter your email
+   address and open the sign-in link we send you. The download link is in the
+   portal, so this comes first.
+2. **Download** the disk image from the portal and check its checksum. See
    [Download the image](download.md).
-2. **Create a VM** around that disk on your platform. See
+3. **Create a VM** around that disk on your platform. See
    [Choose a platform](#choose-a-platform) below.
-3. **Start the VM** and read its network address from the console.
-4. **Open that address in a browser** and run the one-time setup. See
+4. **Start the VM** and read its network address from the console.
+5. **Open that address in a browser** and run the one-time setup. See
    [Set up ARAMIRA.ai](../first-run/setup.md).
 
 ## Choose a platform
+
+ARAMIRA.ai supports four platforms, each with its own install guide: Oracle
+VirtualBox, Proxmox VE, QEMU/KVM and Microsoft Azure. It needs an x86-64
+host with AVX, see [Requirements](#requirements).
 
 | Platform | Typical use | Guide |
 |---|---|---|
@@ -98,10 +105,10 @@ disk at 62 GiB while you install, and grow it afterwards.
 
 ### What you need to have ready
 
-- The download link and the SHA-256 checksum of the image, from your ARAMIRA.ai
-  welcome email.
-- The API key for the AI inference service (`ai.logman.io`). Your welcome
-  email contains a secure link to it. You enter it right after the setup
+- The download link and the SHA-256 checksum of the image, from the
+  **Get started** box in the [ARAMIRA.ai portal](https://www.aramira.ai/portal/).
+- An ARAMIRA.ai key for our hosted AI models (`ai.logman.io`). You create it on
+  the **ARAMIRA.ai keys** page of the portal. You enter it right after the setup
   wizard, in the **Connect AI models** step.
 
 ## Two rules worth knowing up front

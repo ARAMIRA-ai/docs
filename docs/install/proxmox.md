@@ -14,8 +14,8 @@ interface.
 Set these once in the shell you use for the rest of the guide:
 
 ```bash
-URL='<download link>'      # from your ARAMIRA.ai welcome email
-SHA256='<checksum>'        # from the same email
+URL='<download link>'      # from the portal, Overview > Get started
+SHA256='<checksum>'        # shown next to the link
 VMID=900                   # a free VM ID; `pvesh get /cluster/nextid` suggests one
 VMNAME=aramira             # the VM's name in Proxmox (any name you like)
 STORE=local-lvm            # the storage for the VM disk

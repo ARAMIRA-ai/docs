@@ -14,14 +14,17 @@ at all: the [Azure guide](azure.md) copies it straight into your storage account
 
 ## Where to get it
 
-During the beta, we send you the download link and the image's **SHA-256
-checksum** by email. Keep both at hand.
+The image is available only in the [ARAMIRA.ai portal](https://www.aramira.ai/portal/):
+
+1. Open the portal and enter your email address. If you are new, this creates
+   your free account. There is no password: we email you a sign-in link.
+2. Open the link from the email.
+3. On the **Overview** page, the **Get started** box has a **Download the VM**
+   link and the image's **SHA-256 checksum**. Keep both at hand.
 
 The link does not expire. Each link points to one specific version of the
 image, and its checksum belongs to that version. When a new version is
 released, it gets a new link and a new checksum.
-
-<!-- TODO: after the beta, point to the self-service download page on the website. -->
 
 ## Download
 
@@ -43,7 +46,7 @@ or unreliable connection.
 ## Check the checksum
 
 Before you use the file, make sure it arrived complete and unchanged. Compute its
-SHA-256 checksum and compare it with the one from the email. Reading 62 GiB
+SHA-256 checksum and compare it with the one shown in the portal. Reading 62 GiB
 takes a few minutes.
 
 **Windows** (PowerShell):
@@ -64,7 +67,7 @@ shasum -a 256 aramira.vhd
 sha256sum aramira.vhd
 ```
 
-The long string printed must be exactly the checksum from the email (upper or
+The long string printed must be exactly the checksum shown in the portal (upper or
 lower case does not matter). If it differs, the file is damaged or incomplete:
 download it again. Do not use a file whose checksum does not match.
 

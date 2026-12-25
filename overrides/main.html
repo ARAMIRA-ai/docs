@@ -31,4 +31,46 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ARAMIRA.ai">
   <meta name="twitter:card" content="summary_large_image">
+
+  {#- Structured data (schema.org JSON-LD). Documentation pages are
+      TechArticles, the docs home is a WebSite. Author and publisher are the
+      company, referenced by the same @id the website uses for its
+      Organization. dateModified comes from hooks/last_updated.py. -#}
+  {%- if page and page.canonical_url %}
+  {%- set org = {
+        "@type": "Organization",
+        "@id": "https://www.aramira.ai/#organization",
+        "name": "ARAMIRA.ai OÜ",
+        "url": "https://www.aramira.ai/"
+      } -%}
+  {%- if page.is_homepage -%}
+    {%- set ld = {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": config.site_name,
+          "description": og_desc,
+          "url": page.canonical_url,
+          "inLanguage": "en",
+          "publisher": org
+        } -%}
+  {%- else -%}
+    {%- set ld = {
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          "headline": (page.meta.title if page.meta and page.meta.title else page.title | striptags),
+          "description": og_desc,
+          "url": page.canonical_url,
+          "mainEntityOfPage": page.canonical_url,
+          "inLanguage": "en",
+          "author": org,
+          "publisher": org,
+          "isPartOf": {"@type": "WebSite", "name": config.site_name, "url": config.site_url},
+          "about": {"@type": "SoftwareApplication", "name": "ARAMIRA.ai"}
+        } -%}
+    {%- if page.meta and page.meta.updated -%}
+      {%- set _ = ld.update({"dateModified": page.meta.updated}) -%}
+    {%- endif -%}
+  {%- endif %}
+  <script type="application/ld+json">{{ ld | tojson }}</script>
+  {%- endif %}
 {% endblock %}

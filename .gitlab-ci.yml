@@ -8,6 +8,8 @@ stages:
 
 variables:
   TARBALL_PREFIX: aramira-docs
+  # Full history: hooks/last_updated.py dates each page from its last commit.
+  GIT_DEPTH: "0"
 
 .build:
   stage: build
@@ -20,6 +22,9 @@ variables:
     - |
       if [ "$BUILD_TARGET" = "preprod" ]; then
         sed -i 's|^site_url: https://www.aramira.ai/docs/|site_url: https://nwww.aramira.ai/docs/|' mkdocs.yml
+        # The customer portal lives only on nwww until Ales approves it. Pages
+        # keep the www address (right for production); preprod rewrites it.
+        grep -rl 'https://www.aramira.ai/portal' docs | xargs -r sed -i 's|https://www.aramira.ai/portal|https://nwww.aramira.ai/portal|g'
       fi
     - python3 -m mkdocs build
     - tar czf "$TARBALL_PREFIX-$BUILD_TARGET.tar.gz" site

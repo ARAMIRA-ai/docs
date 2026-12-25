@@ -1,6 +1,6 @@
 ---
 title: Sandboxes
-description: The agent's own Linux workspace: what runs there, network modes, files, and lifetime.
+description: "The agent's own Linux workspace: what runs there, network modes, files, and lifetime."
 ---
 
 # Sandboxes

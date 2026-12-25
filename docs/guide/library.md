@@ -1,6 +1,6 @@
 ---
 title: Library
-description: The Library: files that shape how ARAMIRA.ai behaves, and how to edit them.
+description: "The Library: files that shape how ARAMIRA.ai behaves, and how to edit them."
 ---
 
 # Library
@@ -26,7 +26,7 @@ agent personalities, descriptions of your environment and more.
 | `/AI/Prompts/default.md` | The base instructions of every new conversation |
 | `/AI/Prompts/Extras/` | Extra instructions added after the base ones. Empty by default. |
 | `/AI/AGENTS.md` | House rules for the agent's own files, such as how to handle secrets |
-| `/Site/` | Site settings: the address of ARAMIRA.ai, the AI models and the AI API key, and the services of the VM. Only `admin` can change them. |
+| `/Site/` | Site settings: the address of ARAMIRA.ai, the AI models and the ARAMIRA.ai key, and the services of the VM. Only `admin` can change them. |
 | `/Templates/` | Templates for notifications |
 
 ## Layers: personal, tenant, global

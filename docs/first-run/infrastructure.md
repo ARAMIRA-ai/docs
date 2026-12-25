@@ -149,7 +149,7 @@ To put a key file in place without pasting the key into a conversation:
 > **How the keys are protected.** Share folders are plain files on the VM,
 > not encrypted, and every user of your organisation's ARAMIRA.ai can read
 > them. Protect the VM itself, and use keys with the least access that does
-> the job. The AI API key you entered in **Connect AI models** is stored
+> the job. The ARAMIRA.ai key you entered in **Connect AI models** is stored
 > separately, in the Library, and only the `admin` account can change it.
 
 ### Good practice

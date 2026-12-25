@@ -54,6 +54,18 @@ description: Common problems when installing and first starting ARAMIRA.ai, and 
 | `qm agent <vmid> ping` reports no agent | The guest agent does not answer | Use the console; the setting is harmless |
 | Users cannot open the address | The VM's bridge is internal or behind NAT | `qm set <vmid> --net0 virtio,bridge=<bridge on users' network>,firewall=1`, then restart the VM |
 
+## QEMU/KVM
+
+See the troubleshooting table at the end of the
+[QEMU/KVM guide](../install/qemu-kvm.md#troubleshooting). The most common
+problems:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The VM never answers on the network and its console log stays empty | Started with `-vga none` | Use `-display none -vga std` |
+| `-accel kvm: not found`, or the VM is very slow | KVM is not available on the server | Turn on virtualization in the firmware, load `kvm_intel` or `kvm_amd` |
+| With NAT, only the server itself can reach ARAMIRA.ai | The port forwards are bound to `127.0.0.1` | Bind them to the server's address |
+
 ## Getting help
 
 If your problem is not listed here, or a fix does not work, email

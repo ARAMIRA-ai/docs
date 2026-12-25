@@ -27,8 +27,11 @@ After phase 1, `http://<address>/` only redirects to `https://<access URL>/`.
 - The address is stable, or will be made stable before users get it. ARAMIRA.ai
   records the address you set up with as its access URL. See
   [Network address and names](network-and-names.md).
-- You have the API key for the AI inference service, from the secure link in
-  your ARAMIRA.ai welcome email.
+- You have an ARAMIRA.ai key, which connects the VM to our hosted AI models.
+  Create one on the **ARAMIRA.ai keys** page of the
+  [ARAMIRA.ai portal](https://www.aramira.ai/portal/). The portal shows the key
+  only once, so copy it and keep it safe until you paste it in. The hosted
+  models may be used only inside ARAMIRA.ai.
 
 Use a private (incognito) browser window for the wizard. See
 [Why a private window](#why-a-private-window) below.
@@ -143,15 +146,15 @@ third become available once the first is done.
 ![Mission Control with the Get started checklist](images/mission-control-get-started.png)
 
 1. **Connect AI models.** Click the row. In the **Connect AI models** dialog,
-   paste the API key from the secure link in your welcome email into **API
-   key**, and click **Save and continue**. Until you do, ARAMIRA.ai has no AI
+   paste the ARAMIRA.ai key you created in the portal into the **API key**
+   field, and click **Save and continue**. Until you do, ARAMIRA.ai has no AI
    model to work with.
 
    ![The Connect AI models dialog](images/connect-ai-models.png)
 
-   If you do not have a key, email
-   [support@aramira.ai](mailto:support@aramira.ai) and we will help you get
-   one.
+   If you lost the key, create a new one on the **ARAMIRA.ai keys** page of
+   the portal. If you need help, email
+   [support@aramira.ai](mailto:support@aramira.ai).
 2. **Create user(s).** Add the people who will sign in to ARAMIRA.ai. Until you do,
    nobody but `admin` can sign in. See [Create a user](#create-a-user) below.
 3. **Set up the agent personality.** A short conversation in which you tell

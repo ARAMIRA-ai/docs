@@ -24,3 +24,10 @@
 :root {
   --md-text-font: "Inter";
 }
+
+/* "Last updated" line added to every page by hooks/last_updated.py. */
+.md-typeset .aramira-updated {
+  margin-top: 2.5em;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.8em;
+}

@@ -16,7 +16,7 @@ need to sign in as `admin`.
 | | `ai-user` | `ai-admin` | `superuser` (the `admin` account) |
 |---|---|---|---|
 | Use the AI menu: conversations, sandboxes, shares, schedules | Yes | Together with `ai-user` | Yes |
-| Connect AI models and enter the AI API key | No | Yes | Yes |
+| Connect AI models and enter the ARAMIRA.ai key | No | Yes | Yes |
 | See and edit skills in the Library | No | Yes | Yes |
 | Change site settings in the Library (`/Site/`) | No | No | Yes |
 | Create users and assign roles (**Auth & Roles**) | No | No | Yes |

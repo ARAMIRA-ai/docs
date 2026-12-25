@@ -61,11 +61,21 @@ Unfinished pages are listed under `draft_docs` in `mkdocs.yml`: `mkdocs serve`
 shows them, `mkdocs build` leaves them out. `hooks/strip_todo.py` removes
 `<!-- TODO -->` notes from the published HTML.
 
+Every page ends with a "Last updated" line: `hooks/last_updated.py` takes the
+date of the page's last git commit (or `updated: YYYY-MM-DD` in its front
+matter). CI therefore clones with full history (`GIT_DEPTH: "0"`).
+`overrides/main.html` adds Open Graph tags and schema.org JSON-LD: the docs
+home is a `WebSite`, every other page a `TechArticle` with `dateModified`,
+published by the company (`@id` `https://www.aramira.ai/#organization`, the
+same id the website uses for its `Organization`).
+
 ### Adding a platform guide
 
 Write `docs/install/<platform>.md`, add it to `nav`, then update every place
-that lists platforms: the table in `docs/install/index.md#choose-a-platform`,
-step 3 on `docs/index.md`, and "Before you start" in `docs/first-run/setup.md`.
+that lists platforms: the sentence and table in `docs/install/index.md#choose-a-platform`,
+step 3 on `docs/index.md`, "Before you start" in `docs/first-run/setup.md`, and a
+section in `docs/reference/troubleshooting.md`. The website's "How it works"
+page lists the same platforms; keep them in step.
 
 ## Adding a new input
 
