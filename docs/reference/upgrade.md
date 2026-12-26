@@ -40,7 +40,10 @@ archived. The new VM downloads or rebuilds them.
 
 ## Before you start
 
-- The new image, downloaded and checked. See [Download the image](../install/download.md).
+- The newest image, downloaded and checked. See [Download the image](../install/download.md).
+  Always upgrade to the newest image the portal offers, never to an older one.
+  The old VM keeps updating its services while it runs, so an older image can
+  hold older services than the data you restore into it.
 - Room on the hypervisor for a second VM of the same size as the old one, for
   the time of the upgrade.
 - A machine outside the VM to hold the archive, for example your workstation
@@ -326,7 +329,8 @@ services in the new model, in the Library under `/Site/model.yaml`. If the old
 model pinned a service to a version and the new one does not, or pins an older
 one, bring the old pin over. Sign in as `admin`, edit `/Site/model.yaml` in the Library,
 then run `cd /opt/site && ./gov.sh up` twice. If no service has a version
-line in the old model, there is nothing to do.
+line in the old model, there is nothing to do. With the newest image this is
+rare: its own versions are usually at least as new as the old VM's.
 
 ## Step 7 - Verify, then retire the old VM
 
