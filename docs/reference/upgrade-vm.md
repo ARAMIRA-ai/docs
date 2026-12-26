@@ -307,39 +307,11 @@ cd /opt/site && ./gov.sh up
 ```
 
 `gov.sh up` needs `asab-governator-1` and `asab-remote-control-1` to be up;
-the first command starts every container. Run `./gov.sh up` a second time if
-you changed a version pin: the first run updates the container that applies
-the model, the second lets it rebuild the site.
+the first command starts every container.
 
 `gov.sh up` rebuilds the configuration from the restored settings and secrets:
 the old certificate, the old AI API key, the old encryption key. It also takes
 the setup wizard off port 80.
-
-### 6.6 Carry over version pins
-
-The old site model may pin some services to a specific version, for example
-because support moved one to a newer release. The new image does not know
-about those pins, and a service that falls back to an older version can lose
-settings. For example, uploads larger than 1 MB then fail. Compare the pins:
-
-```bash
-python3 - /home/tladmin/upgrade/zookeeper.json <<'PY'
-import base64, json, sys
-model = base64.b64decode(json.load(open(sys.argv[1]))["/library/Site/model.yaml"]).decode()
-lines = model.splitlines()
-for i, l in enumerate(lines):
-    if l.strip().startswith("version:"):
-        print(lines[i - 1].strip(), l.strip())
-PY
-```
-
-This lists the service and version lines of the old model. Find the same
-services in the new model, in the Library under `/Site/model.yaml`. If the old
-model pinned a service to a version and the new one does not, or pins an older
-one, bring the old pin over. Sign in as `admin`, edit `/Site/model.yaml` in the Library,
-then run `cd /opt/site && ./gov.sh up` twice. If no service has a version
-line in the old model, there is nothing to do. With the newest image this is
-rare: its own versions are usually at least as new as the old VM's.
 
 ## Step 7 - Verify, then retire the old VM
 
