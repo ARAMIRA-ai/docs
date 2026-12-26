@@ -1,0 +1,250 @@
+---
+title: Upgrade to a new image
+description: "Move ARAMIRA.ai to a new VM image without losing data: archive the data on the old VM, install the new image as a new VM, restore the data, verify, then retire the old VM."
+---
+
+# Upgrade to a new image
+
+A new release of ARAMIRA.ai comes as a new VM image. You do not update the old
+VM in place. Instead you archive its data, install the new image as a second
+VM, restore the data into it, and check that everything is there. The old VM
+stays switched off, untouched, until you are sure. If anything goes wrong, you
+start the old VM again and you are back where you were.
+
+Plan about two hours, most of it for the download. Users cannot work with
+ARAMIRA.ai from the moment you stop the old VM until the new one is verified.
+
+<!-- TODO (Ales): the ZooKeeper export and import commands (Steps 2.4 and 6.4). The runbook (25 Dec 2026) restored the nodes with a kazoo script; customers need a command that works on a stock VM. Until then this page stays a draft. -->
+
+## What moves to the new VM
+
+ARAMIRA.ai keeps its state in a few places. The archive takes all of them:
+
+| Data | Where it lives on the VM |
+|---|---|
+| Conversations, messages, traces and uploaded files | MongoDB, database `lmio-microlink` |
+| Users, tenants, roles and credentials | MongoDB, databases `auth` and `config` |
+| Site settings, your Library changes and the secrets (including the key that encrypts stored credentials, the TLS certificate and the AI API key) | ZooKeeper: `/library` and `/asab/vault`, `/asab/config` |
+| Facts and other shares | `/data/hdd/ai/shares` |
+| Sandbox workspaces | `/data/hdd/ai/sandboxes` |
+| The sandboxes' certificate authority and the agent's SSH key | `/data/hdd/ai/sandbox-ca`, `/data/hdd/lmio-microlink-1` |
+| The `tladmin` home folder, with its SSH keys | `/home/tladmin` |
+
+Container images, the web application, search indexes, caches and logs are not
+archived. The new VM downloads or rebuilds them.
+
+> **The secrets must travel with the data.** The `auth` database is encrypted
+> with a key that is stored in ZooKeeper's vault. If you restore the database
+> without that key, nobody can sign in. Always restore both together.
+
+> **The archive contains your secrets in plain text.** Keep it somewhere only
+> administrators can read, and delete it once the upgrade is verified.
+
+## Before you start
+
+- The new image, downloaded and checked. See [Download the image](../install/download.md).
+- Room on the hypervisor for a second VM of the same size as the old one, for
+  the time of the upgrade.
+- A machine outside the VM to hold the archive, for example your workstation
+  or the hypervisor host. The archive is usually a few gigabytes; most of it is
+  sandbox workspaces and uploaded files.
+- SSH access to the VM as `tladmin`. See
+  [SSH access](../first-run/network-and-names.md#ssh-access).
+- A snapshot of the old VM, if your hypervisor takes snapshots. It is a second
+  safety net.
+
+The commands on the VM run as root. Start a root shell with `sudo -i`.
+
+## Step 1 - Write down the current state
+
+You compare against these numbers at the end:
+
+```bash
+docker ps --format '{{.Names}}\t{{.Status}}' | sort
+docker exec mongo-1 mongosh --quiet lmio-microlink --eval '
+  ["conversations","items","traces","fs.files","schedules"].forEach(
+    c => print(c, db.getCollection(c).countDocuments()))'
+du -sh /data/hdd/ai/shares /data/hdd/ai/sandboxes
+```
+
+## Step 2 - Archive the data on the old VM
+
+### 2.1 Stop everything except the databases
+
+Stop the containers that start the others first, then the rest. Leave
+`mongo-1` and `zookeeper-1` running: the archive is taken through them. This is
+where users lose access.
+
+```bash
+docker stop asab-governator-1 asab-remote-control-1
+docker ps --format '{{.Names}}' | grep -v -x -e mongo-1 -e zookeeper-1 | xargs -r docker stop
+docker ps          # only mongo-1 and zookeeper-1 are left
+```
+
+With the application stopped, nothing is written between the database dump and
+the file copy, so the archive is consistent.
+
+### 2.2 Dump MongoDB
+
+```bash
+mkdir -p /root/upgrade
+docker exec mongo-1 mongodump --archive > /root/upgrade/mongodb.archive
+docker exec -i mongo-1 mongorestore --archive --dryRun -v < /root/upgrade/mongodb.archive 2>&1 | grep -c 'found collection'
+```
+
+The second command reads the dump back without writing anything and counts the
+collections in it. It must be more than zero.
+
+### 2.3 Archive the files
+
+```bash
+tar -C / -cJf /root/upgrade/files.tar.xz \
+  --exclude='node_modules' --exclude='__pycache__' --exclude='*.pyc' \
+  --exclude='data/hdd/ai/sandboxes/*/.ai' \
+  data/hdd/ai/shares data/hdd/ai/sandboxes data/hdd/ai/sandbox-ca \
+  data/hdd/lmio-microlink-1 home/tladmin
+```
+
+The excluded folders are tool caches inside the sandboxes; they come back when
+the tools run again.
+
+### 2.4 Export ZooKeeper
+
+<!-- TODO (Ales): command to export /library, /asab/vault and /asab/config from zookeeper-1 into /root/upgrade/zookeeper/ on a stock VM. -->
+
+### 2.5 Checksums
+
+```bash
+cd /root/upgrade && sha256sum * > SHA256SUMS && cat SHA256SUMS
+```
+
+## Step 3 - Copy the archive off the VM
+
+The old VM is about to be switched off, so the archive must not stay on it.
+From the machine that will keep it:
+
+```bash
+mkdir aramira-upgrade && cd aramira-upgrade
+ssh tladmin@<old VM address> 'sudo tar -C /root/upgrade -cf - .' | tar -xf -
+sha256sum -c SHA256SUMS
+```
+
+Every line must end with `OK`.
+
+## Step 4 - Shut down the old VM and keep it
+
+Stop the databases cleanly, then power off:
+
+```bash
+docker stop zookeeper-1 mongo-1
+sync
+poweroff
+```
+
+Do not delete the old VM or its disk. It is your way back until Step 7 is
+done. Make sure it does not start on its own when the host reboots, for example
+with **Start at boot** off in Proxmox VE.
+
+## Step 5 - Install the new image as a new VM
+
+Create the new VM with your platform's install guide, with three differences:
+
+- **Give it the old VM's MAC address**, so that it gets the old VM's DHCP
+  lease, address and DNS name. Users keep their bookmarks, and the restored
+  certificate still matches. Copy the MAC address from the old VM's network
+  settings. The old VM is off, so the two never meet on the network.
+- **Do not run the setup wizard** in the browser. The restore brings back the
+  old settings, users and `admin` password, and then switches the wizard off.
+- **Give it the disk space the data needs.** The image comes with 5 GiB for
+  `/data/hdd`. If the old VM's disk was grown, or `du` in Step 1 showed more
+  than about 4 GiB, grow the new VM's disk before the restore. See
+  [Expand the disk](storage.md).
+
+Start the new VM and wait until the console shows its address. Sign in on the
+console as `tladmin` and set its password (see
+[Set the tladmin password at the first sign-in](../first-run/network-and-names.md#set-the-tladmin-password-at-the-first-sign-in)),
+then turn on SSH:
+
+```bash
+sudo systemctl enable --now ssh.service
+```
+
+Copy the archive to the new VM:
+
+```bash
+ssh tladmin@<new VM address> 'mkdir -p upgrade'
+scp * tladmin@<new VM address>:upgrade/
+ssh tladmin@<new VM address> 'cd upgrade && sha256sum -c SHA256SUMS'
+```
+
+## Step 6 - Restore the data on the new VM
+
+In a root shell on the new VM, with the archive in `/home/tladmin/upgrade`:
+
+### 6.1 Stop everything except the databases
+
+```bash
+docker stop asab-governator-1 asab-remote-control-1
+docker ps --format '{{.Names}}' | grep -v -x -e mongo-1 -e zookeeper-1 | xargs -r docker stop
+```
+
+### 6.2 Restore the files
+
+```bash
+tar -C / -xJpf /home/tladmin/upgrade/files.tar.xz
+```
+
+Run it as root, so that file owners and permissions come back exactly. This
+also brings back the old `tladmin` SSH keys.
+
+### 6.3 Restore MongoDB
+
+```bash
+docker exec -i mongo-1 mongorestore --archive --drop \
+  --nsInclude 'lmio-microlink.*' --nsInclude 'auth.*' --nsInclude 'config.*' \
+  < /home/tladmin/upgrade/mongodb.archive
+```
+
+The output ends with the number of documents restored and `0 document(s) failed`.
+
+### 6.4 Restore ZooKeeper
+
+<!-- TODO (Ales): command to import /library (the personal and tenant layers and /library/Site), /asab/vault and /asab/config. Note from the runbook: keep the new image's node id in /library/Site/model.yaml and bring back only PUBLIC_URL. -->
+
+### 6.5 Start ARAMIRA.ai
+
+```bash
+docker start $(docker ps -aq)
+cd /opt/site && ./gov.sh up
+```
+
+`gov.sh up` rebuilds the configuration from the restored settings and secrets:
+the old certificate, the old AI API key, the old encryption key. It also takes
+the setup wizard off port 80.
+
+## Step 7 - Verify, then retire the old VM
+
+Check each of these on the new VM:
+
+- `docker ps` shows the containers up, none restarting.
+- The Step 1 counts match.
+- `https://<address>` opens without a new certificate warning (unless the old
+  VM had one too), and you can sign in with the old `admin` password and as a
+  regular user.
+- An old conversation opens, a sandbox starts, and the agent can still read a
+  fact from its memory.
+
+When all of these pass, delete the archive from the machine that held it and
+from `/home/tladmin/upgrade` on the new VM. Then delete the old VM and its disk,
+and any snapshot you took.
+
+If a check fails and you cannot fix it, shut the new VM down and start the old
+one. Contact [support@aramira.ai](mailto:support@aramira.ai) with what you saw.
+
+## Notes
+
+- **The new VM has a new hostname inside**, for example `aramira-vm` where the
+  old image had `ai-vm`. That is expected; do not rename it. Nothing in the
+  restored data depends on it.
+- **Do not install backup tools from the old VM** on the new one. Some early
+  images carried an `ai-backup` package; it is obsolete.

@@ -10,6 +10,7 @@ site_description: Install, set up and run ARAMIRA.ai, the AIOps agent that runs 
 # here (and add the page back to nav) once the page is complete.
 draft_docs: |
   guide/maintenance.md
+  reference/upgrade.md
 
 hooks:
   - hooks/strip_todo.py
@@ -65,6 +66,7 @@ nav:
   - Reference:
       - Network requirements: reference/network.md
       - Expand the disk: reference/storage.md
+      - Upgrade to a new image: reference/upgrade.md
       - Troubleshooting: reference/troubleshooting.md
 
 extra_css:

@@ -29,8 +29,9 @@ lists them. Updated 25 Dec 2026.
 
 ## Pages and how-tos still to write
 
-- **Reinstall the VM without losing data** (queued by Ales 25 Dec 2026).
-  Ales is preparing the input; write it from that, nothing before.
+- **Upgrade to a new image** (`reference/upgrade.md`, written 26 Dec 2026
+  from Ales's runbook, still a draft). Missing: the ZooKeeper export and import
+  commands for a stock VM (Steps 2.4 and 6.4).
 - **Create your own skill** (queued by Ales 25 Dec 2026): a user or admin
   writes a new skill for the agent. Needs from Ales: where skills live in the
   Library and the files a skill needs (with a minimal example), who may create
