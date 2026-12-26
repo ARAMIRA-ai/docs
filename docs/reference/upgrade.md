@@ -51,8 +51,8 @@ archived. The new VM downloads or rebuilds them.
   hold older services than the data you restore into it.
 - **The ARAMIRA.ai software on the old VM fully updated** (highly
   recommended), from the web application. Then the data you move was written
-  by the newest software, and the new image's services are not newer than
-  the data expects.
+  by the newest software. Use the newest image as well, so that its services are
+  not older than the old VM's.
 - Room on the hypervisor for a second VM of the same size as the old one, for
   the time of the upgrade.
 - A machine outside the VM to hold the archive, for example your workstation
