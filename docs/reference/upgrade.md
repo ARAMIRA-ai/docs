@@ -44,6 +44,11 @@ archived. The new VM downloads or rebuilds them.
   Always upgrade to the newest image the portal offers, never to an older one.
   The old VM keeps updating its services while it runs, so an older image can
   hold older services than the data you restore into it.
+- **The old VM fully updated** (highly recommended). Bring its services to
+  their latest versions before you archive, so that the data you move was
+  written by the newest software, and the new image's services are not older
+  than the old VM's.
+  <!-- TODO (Ales): how to update the old VM (UI path or command), and how to see that it is up to date. -->
 - Room on the hypervisor for a second VM of the same size as the old one, for
   the time of the upgrade.
 - A machine outside the VM to hold the archive, for example your workstation
