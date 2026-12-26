@@ -10,7 +10,6 @@ site_description: Install, set up and run ARAMIRA.ai, the AIOps agent that runs 
 # here (and add the page back to nav) once the page is complete.
 draft_docs: |
   guide/maintenance.md
-  reference/upgrade.md
 
 hooks:
   - hooks/strip_todo.py

@@ -14,8 +14,6 @@ start the old VM again and you are back where you were.
 Plan about two hours, most of it for the download. Users cannot work with
 ARAMIRA.ai from the moment you stop the old VM until the new one is verified.
 
-<!-- TODO (Ales): the ZooKeeper export and import commands (Steps 2.4 and 6.4). The runbook (25 Dec 2026) restored the nodes with a kazoo script; customers need a command that works on a stock VM. Until then this page stays a draft. -->
-
 ## What moves to the new VM
 
 ARAMIRA.ai keeps its state in a few places. The archive takes all of them:
@@ -67,18 +65,22 @@ docker exec mongo-1 mongosh --quiet lmio-microlink --eval '
 du -sh /data/hdd/ai/shares /data/hdd/ai/sandboxes
 ```
 
+The number of `fs.files` can drop a little after the upgrade: ARAMIRA.ai's
+housekeeping removes stored files whose traces have already expired. The other
+counts must match exactly.
+
 ## Step 2 - Archive the data on the old VM
 
 ### 2.1 Stop everything except the databases
 
 Stop the containers that start the others first, then the rest. Leave
-`mongo-1` and `zookeeper-1` running: the archive is taken through them. This is
-where users lose access.
+`mongo-1`, `zookeeper-1` and `asab-library-1` running: the archive is taken
+through them. This is where users lose access.
 
 ```bash
 docker stop asab-governator-1 asab-remote-control-1
-docker ps --format '{{.Names}}' | grep -v -x -e mongo-1 -e zookeeper-1 | xargs -r docker stop
-docker ps          # only mongo-1 and zookeeper-1 are left
+docker ps --format '{{.Names}}' | grep -v -x -e mongo-1 -e zookeeper-1 -e asab-library-1 | xargs -r docker stop
+docker ps          # only mongo-1, zookeeper-1 and asab-library-1 are left
 ```
 
 With the application stopped, nothing is written between the database dump and
@@ -110,7 +112,35 @@ the tools run again.
 
 ### 2.4 Export ZooKeeper
 
-<!-- TODO (Ales): command to export /library, /asab/vault and /asab/config from zookeeper-1 into /root/upgrade/zookeeper/ on a stock VM. -->
+ZooKeeper holds the settings, your Library changes and the secrets. Some of
+them are several lines long, such as keys and certificates, so they are
+exported with a short Python script that runs in the `asab-library-1`
+container:
+
+```bash
+docker exec -i asab-library-1 python3 - > /root/upgrade/zookeeper.json <<'PY'
+import base64, json
+from kazoo.client import KazooClient
+
+zk = KazooClient(hosts="zookeeper-1:2181")
+zk.start()
+nodes = {}
+
+def walk(path):
+    data, _ = zk.get(path)
+    nodes[path] = base64.b64encode(data or b"").decode()
+    for child in sorted(zk.get_children(path)):
+        walk(path.rstrip("/") + "/" + child)
+
+walk("/")
+zk.stop()
+print(json.dumps(nodes, indent=1, sort_keys=True))
+PY
+python3 -c "import json; print(len(json.load(open('/root/upgrade/zookeeper.json'))), 'znodes')"
+```
+
+The last command prints the number of exported nodes, typically about a
+hundred.
 
 ### 2.5 Checksums
 
@@ -185,7 +215,7 @@ In a root shell on the new VM, with the archive in `/home/tladmin/upgrade`:
 
 ```bash
 docker stop asab-governator-1 asab-remote-control-1
-docker ps --format '{{.Names}}' | grep -v -x -e mongo-1 -e zookeeper-1 | xargs -r docker stop
+docker ps --format '{{.Names}}' | grep -v -x -e mongo-1 -e zookeeper-1 -e asab-library-1 | xargs -r docker stop
 ```
 
 ### 6.2 Restore the files
@@ -209,7 +239,53 @@ The output ends with the number of documents restored and `0 document(s) failed`
 
 ### 6.4 Restore ZooKeeper
 
-<!-- TODO (Ales): command to import /library (the personal and tenant layers and /library/Site), /asab/vault and /asab/config. Note from the runbook: keep the new image's node id in /library/Site/model.yaml and bring back only PUBLIC_URL. -->
+The import writes back your Library changes, the secrets, the tenant settings
+and the AI API key. It leaves the new image's own site model in place and
+copies only the access URL (`PUBLIC_URL`) into it:
+
+```bash
+docker exec -i asab-library-1 python3 - <<PY
+import base64, json
+from kazoo.client import KazooClient
+
+dump = json.loads(base64.b64decode("""$(base64 -w0 < /home/tladmin/upgrade/zookeeper.json)"""))
+
+SUBTREES = ("/library/.personal", "/asab/vault", "/asab/config/Tenants")
+NODES = ("/library/Site/model-ai-api-key.yaml",)
+
+zk = KazooClient(hosts="zookeeper-1:2181")
+zk.start()
+
+def put(path, data):
+    if zk.exists(path):
+        zk.set(path, data)
+    else:
+        zk.create(path, data, makepath=True)
+
+n = 0
+for path, b64 in sorted(dump.items()):
+    if path in NODES or any(path == r or path.startswith(r + "/") for r in SUBTREES):
+        put(path, base64.b64decode(b64))
+        n += 1
+print("zk nodes written:", n)
+
+old_model = base64.b64decode(dump["/library/Site/model.yaml"]).decode()
+public_url = next(l.split(":", 1)[1].strip() for l in old_model.splitlines()
+                  if l.strip().startswith("PUBLIC_URL:"))
+path = "/library/Site/model.yaml"
+model, _ = zk.get(path)
+out = []
+for line in model.decode().splitlines():
+    if line.strip().startswith("PUBLIC_URL:"):
+        line = "  PUBLIC_URL: " + public_url
+    out.append(line)
+zk.set(path, ("\n".join(out) + "\n").encode())
+print("PUBLIC_URL ->", public_url)
+zk.stop()
+PY
+```
+
+It prints the number of nodes written and the access URL it set.
 
 ### 6.5 Start ARAMIRA.ai
 
@@ -218,16 +294,52 @@ docker start $(docker ps -aq)
 cd /opt/site && ./gov.sh up
 ```
 
+`gov.sh up` needs `asab-governator-1` and `asab-remote-control-1` to be up;
+the first command starts every container. Run `./gov.sh up` a second time if
+you changed a version pin: the first run updates the container that applies
+the model, the second lets it rebuild the site.
+
 `gov.sh up` rebuilds the configuration from the restored settings and secrets:
 the old certificate, the old AI API key, the old encryption key. It also takes
 the setup wizard off port 80.
+
+### 6.6 Carry over version pins
+
+The old site model may pin some services to a specific version, for example
+because support moved one to a newer release. The new image does not know
+about those pins, and a service that falls back to an older version can lose
+settings. For example, uploads larger than 1 MB then fail. Compare the pins:
+
+```bash
+python3 - /home/tladmin/upgrade/zookeeper.json <<'PY'
+import base64, json, sys
+model = base64.b64decode(json.load(open(sys.argv[1]))["/library/Site/model.yaml"]).decode()
+lines = model.splitlines()
+for i, l in enumerate(lines):
+    if l.strip().startswith("version:"):
+        print(lines[i - 1].strip(), l.strip())
+PY
+```
+
+This lists the service and version lines of the old model. Find the same
+services in the new model, in the Library under `/Site/model.yaml`. If the old
+model pinned a service to a version and the new one does not, or pins an older
+one, bring the old pin over. Sign in as `admin`, edit `/Site/model.yaml` in the Library,
+then run `cd /opt/site && ./gov.sh up` twice. If no service has a version
+line in the old model, there is nothing to do.
 
 ## Step 7 - Verify, then retire the old VM
 
 Check each of these on the new VM:
 
 - `docker ps` shows the containers up, none restarting.
-- The Step 1 counts match.
+- The Step 1 counts match (`fs.files` may be slightly lower).
+- Large uploads still work. This prints a number greater than 0:
+
+  ```bash
+  docker exec nginx-1 nginx -T 2>/dev/null | grep -c client_max_body_size
+  ```
+
 - `https://<address>` opens without a new certificate warning (unless the old
   VM had one too), and you can sign in with the old `admin` password and as a
   regular user.
