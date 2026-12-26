@@ -5,8 +5,13 @@ description: "Move ARAMIRA.ai to a new VM image without losing data: archive the
 
 # Upgrade to a new image
 
-A new release of ARAMIRA.ai comes as a new VM image. You do not update the old
-VM in place. Instead you archive its data, install the new image as a second
+**You rarely need this page.** The ARAMIRA.ai software is updated from the web
+application, without touching the VM. This page is for the rare case when the
+VM itself has to be replaced by a new image.
+
+<!-- TODO (Ales): link the software-update page (web UI, screenshot coming from Ales) from here and from "Before you start". -->
+
+A new VM image is not installed over the old VM. Instead you archive its data, install the new image as a second
 VM, restore the data into it, and check that everything is there. The old VM
 stays switched off, untouched, until you are sure. If anything goes wrong, you
 start the old VM again and you are back where you were.
@@ -44,11 +49,10 @@ archived. The new VM downloads or rebuilds them.
   Always upgrade to the newest image the portal offers, never to an older one.
   The old VM keeps updating its services while it runs, so an older image can
   hold older services than the data you restore into it.
-- **The old VM fully updated** (highly recommended). Bring its services to
-  their latest versions before you archive, so that the data you move was
-  written by the newest software, and the new image's services are not older
-  than the old VM's.
-  <!-- TODO (Ales): how to update the old VM (UI path or command), and how to see that it is up to date. -->
+- **The ARAMIRA.ai software on the old VM fully updated** (highly
+  recommended), from the web application. Then the data you move was written
+  by the newest software, and the new image's services are not newer than
+  the data expects.
 - Room on the hypervisor for a second VM of the same size as the old one, for
   the time of the upgrade.
 - A machine outside the VM to hold the archive, for example your workstation
