@@ -65,7 +65,7 @@ nav:
   - Reference:
       - Network requirements: reference/network.md
       - Expand the disk: reference/storage.md
-      - Upgrade to a new image: reference/upgrade.md
+      - Upgrade the VM to a new image: reference/upgrade-vm.md
       - Troubleshooting: reference/troubleshooting.md
 
 extra_css:

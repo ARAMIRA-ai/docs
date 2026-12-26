@@ -1,9 +1,9 @@
 ---
-title: Upgrade to a new image
+title: Upgrade the VM to a new image
 description: "Move ARAMIRA.ai to a new VM image without losing data: archive the data on the old VM, install the new image as a new VM, restore the data, verify, then retire the old VM."
 ---
 
-# Upgrade to a new image
+# Upgrade the VM to a new image
 
 **You rarely need this page.** The ARAMIRA.ai software is updated from the web
 application, without touching the VM. This page is for the rare case when the
