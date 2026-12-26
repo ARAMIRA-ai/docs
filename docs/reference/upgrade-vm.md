@@ -368,8 +368,5 @@ one. Contact [support@aramira.ai](mailto:support@aramira.ai) with what you saw.
 
 ## Notes
 
-- **The new VM has a new hostname inside**, for example `aramira-vm` where the
-  old image had `ai-vm`. That is expected; do not rename it. Nothing in the
-  restored data depends on it.
 - **Do not install backup tools from the old VM** on the new one. Some early
   images carried an `ai-backup` package; it is obsolete.
