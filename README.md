@@ -69,6 +69,15 @@ home is a `WebSite`, every other page a `TechArticle` with `dateModified`,
 published by the company (`@id` `https://www.aramira.ai/#organization`, the
 same id the website uses for its `Organization`).
 
+### Look
+
+The site wears the website's night-blue design. `docs/assets/stylesheets/aramira.css`
+maps the website's colours (`static/css/theme-aramira.css` in `araweb2612`) onto
+Material's variables; the logo lockup is `overrides/partials/logo.html`, and the
+home page banner is in `overrides/main.html`. The fonts, the mark, the stars and
+the line drawing are copies of the website's files: when one changes there, copy
+it here again.
+
 ### Adding a platform guide
 
 Write `docs/install/<platform>.md`, add it to `nav`, then update every place

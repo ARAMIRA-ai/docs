@@ -25,9 +25,11 @@ theme:
   custom_dir: overrides
   # No Google Fonts request: Inter is self-hosted, see assets/stylesheets/aramira.css.
   font: false
+  favicon: assets/images/favicon.png
+  # The website's night blue; the colours are in assets/stylesheets/aramira.css.
   palette:
-    primary: teal
-    accent: teal
+    primary: custom
+    accent: custom
   features:
     - navigation.sections
     - navigation.top

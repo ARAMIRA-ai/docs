@@ -18,6 +18,9 @@
     (../web/static/img/og-aramira.png, 1200x630); absolute URL, because the
     platforms that read it do not resolve relative ones. -#}
 {% block extrahead %}
+  {#- Browser chrome on phones, the same night blue as the header. -#}
+  <meta name="theme-color" content="#0a1b2e">
+  <link rel="preload" href="{{ 'assets/fonts/lora-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   {%- set og_title = config.site_name if (page.is_homepage or page.title == config.site_name) else ((page.meta.title if page.meta and page.meta.title else page.title | striptags) ~ " - " ~ config.site_name) -%}
   {%- set og_desc = page.meta.description if page.meta and page.meta.description else config.site_description -%}
   <meta property="og:type" content="website">
@@ -72,5 +75,27 @@
     {%- endif -%}
   {%- endif %}
   <script type="application/ld+json">{{ ld | tojson }}</script>
+  {%- endif %}
+{% endblock %}
+
+{#- The home page opens with the website's banner: night sky, tangled lines.
+    The banner carries the page's h1 (title and description from the front
+    matter), so the h1 of the Markdown is left out of the text below it. -#}
+{% block hero %}
+  {%- if page and page.is_homepage %}
+  <section class="aramira-hero">
+    <div class="aramira-hero__inner md-grid">
+      <h1{% if page.toc.items %} id="{{ page.toc.items[0].id }}"{% endif %}>{{ page.meta.title or page.title }}</h1>
+      <p>{{ page.meta.description or config.site_description }}</p>
+    </div>
+  </section>
+  {%- endif %}
+{% endblock %}
+
+{% block content %}
+  {%- if page and page.is_homepage %}
+  {{ page.content.split("</h1>", 1) | last }}
+  {%- else %}
+  {{ super() }}
   {%- endif %}
 {% endblock %}
