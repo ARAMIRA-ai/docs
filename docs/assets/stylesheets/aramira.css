@@ -1,5 +1,8 @@
-/* ARAMIRA.ai docs: Inter as the primary font, the same files the website
-   self-hosts (../web/static/fonts). Inter variable 100-900 from
+/* ARAMIRA.ai docs: the look of the website (../web), on Material for MkDocs.
+   The colours are the website's static/css/theme-aramira.css and the shapes its
+   static/css/aramira.css; change them there first, then here.
+
+   Inter is the primary font, the same files the website self-hosts (../web/static/fonts). Inter variable 100-900 from
    @fontsource-variable/inter 5.3.2, SIL OFL 1.1 (assets/fonts/OFL-Inter.txt).
    Latin is used for English; Latin Extended loads only for other letters. */
 @font-face {
@@ -19,11 +22,157 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
+/* Lora, variable 400-700, SIL OFL 1.1 (assets/fonts/OFL-Lora.txt). Large headings only. */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/lora-wght-normal.woff2") format("woff2");
+}
+
 /* Material reads the text font from --md-text-font (theme.font is false,
    so nothing is fetched from Google Fonts). Code keeps the monospace stack. */
 :root {
   --md-text-font: "Inter";
+  --ara-font-display: "Lora", Georgia, "Times New Roman", serif;
+
+  /* --ara-accent is for graphics only (rules, edges); text and links take
+     --ara-accent-ink, which is dark enough to read on the page. */
+  --ara-accent: #5f86ad;
+  --ara-accent-ink: #456785;
+  --ara-accent-dark: #2c4a66;
+  --ara-page: #f6f8fa;
+  --ara-surface: #ffffff;
+  --ara-sunken: #e6edf4;
+  --ara-line: #dbe3ec;
+  --ara-line-strong: #bccad9;
+  --ara-ink: #4f6072;
+  --ara-ink-strong: #233241;
+
+  --ara-night: #0a1b2e;
+  --ara-night-panel: #1b3b5a;
+  --ara-night-line: #24405c;
+  --ara-night-accent: #b4cde8;
+  --ara-night-ink: #a8b8c8;
+  --ara-night-ink-strong: #e1e8f0;
 }
+
+/* The palette `custom` in mkdocs.yml: Material's own variables. */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--ara-night);
+  --md-primary-fg-color--light: var(--ara-night-panel);
+  --md-primary-fg-color--dark: var(--ara-night);
+  --md-primary-bg-color: var(--ara-night-ink-strong);
+  --md-primary-bg-color--light: var(--ara-night-ink);
+}
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--ara-accent-dark);
+  --md-accent-fg-color--transparent: rgba(95, 134, 173, .12);
+  --md-accent-bg-color: #ffffff;
+}
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--ara-page);
+  --md-default-fg-color: var(--ara-ink-strong);
+  --md-default-fg-color--light: var(--ara-ink);
+  --md-default-fg-color--lighter: var(--ara-line-strong);
+  --md-default-fg-color--lightest: var(--ara-line);
+  --md-typeset-color: #34495e;
+  --md-typeset-a-color: var(--ara-accent-ink);
+  --md-typeset-table-color: var(--ara-line);
+  --md-typeset-table-color--light: rgba(95, 134, 173, .08);
+  --md-code-bg-color: var(--ara-sunken);
+  --md-code-fg-color: var(--ara-ink-strong);
+  --md-footer-bg-color: var(--ara-surface);
+  --md-footer-bg-color--dark: var(--ara-surface);
+  --md-footer-fg-color: var(--ara-ink-strong);
+  --md-footer-fg-color--light: var(--ara-ink);
+  --md-footer-fg-color--lighter: var(--ara-ink);
+}
+
+/* Header ------------------------------------------------------------------- */
+
+.md-header { border-bottom: 1px solid var(--ara-night-line); }
+.md-header--shadow { box-shadow: none; }
+.md-search__form { border-radius: 999px; }
+.md-search__input { border-radius: 999px; }
+/* Material shows the logo in the header on wide screens and in the drawer below them. */
+@media screen and (min-width: 76.25em) {
+  .md-header__button.md-logo { display: flex; align-items: center; gap: .5rem; }
+}
+@media screen and (max-width: 76.2344em) {
+  .md-nav--primary .md-nav__title .md-logo { display: flex; align-items: center; gap: .5rem; }
+}
+.md-header__button.md-logo .aramira-logo__mark,
+.md-nav__title .md-nav__button.md-logo .aramira-logo__mark { width: 1.85rem; height: 1.3rem; }
+.aramira-logo__text { font-size: 1.08rem; font-weight: 600; line-height: 1; letter-spacing: -.01em; color: var(--ara-night-ink-strong); }
+.aramira-logo__text strong { font-weight: 700; }
+.aramira-logo__sub { display: block; margin-top: .15rem; font-size: .4rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ara-night-accent); }
+
+@media screen and (min-width: 60em) {
+  .md-search__form { background-color: var(--ara-night-panel); }
+  .md-search__form:hover { background-color: #234869; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form { border-radius: .7rem .7rem 0 0; background-color: var(--ara-surface); }
+}
+@media screen and (min-width: 76.25em) {
+  .md-header__inner { min-height: 3.2rem; }
+  /* the wordmark already names the site; the page title still comes in on scroll */
+  .md-header__title:not(.md-header__title--active) .md-header__topic:first-child { visibility: hidden; }
+}
+@media screen and (max-width: 76.2344em) {
+  .md-nav--primary .md-nav__title[for="__drawer"] { background-color: var(--ara-night); color: var(--ara-night-ink-strong); }
+}
+
+/* Banner of the home page ---------------------------------------------------- */
+
+.aramira-hero {
+  --tangle-w: max(100vw, 1060px);
+  padding: 3.2rem 0 calc(var(--tangle-w) / 6 + 1.2rem);
+  text-align: center;
+  background:
+    url("../images/art-night-tangle.svg") center bottom .6rem / var(--tangle-w) auto no-repeat,
+    url("../images/stars.webp") center top / 1600px 900px repeat-x,
+    var(--ara-night);
+}
+.aramira-hero__inner { padding: 0 .8rem; }
+.aramira-hero h1 { margin: 0; font: 400 clamp(1.7rem, 1rem + 2.6vw, 2.7rem)/1.14 var(--ara-font-display); color: var(--ara-night-ink-strong); text-wrap: balance; }
+.aramira-hero p { margin: .9rem auto 0; max-width: 34rem; font-size: .95rem; line-height: 1.5; color: var(--ara-night-ink); text-wrap: balance; }
+
+/* Text --------------------------------------------------------------------- */
+
+.md-content .md-typeset :is(h1, h2) { font-family: var(--ara-font-display); font-weight: 400; color: var(--ara-ink-strong); letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+.md-typeset h1 { font-size: 2em; line-height: 1.2; }
+.md-typeset h2 { font-size: 1.5em; line-height: 1.25; }
+.md-typeset h3, .md-typeset h4 { font-weight: 600; color: var(--ara-ink-strong); letter-spacing: 0; }
+.md-typeset strong { color: var(--ara-ink-strong); }
+.md-content .md-typeset a:not(.headerlink) { text-decoration: underline; text-decoration-color: var(--ara-line-strong); text-underline-offset: 2px; }
+.md-content .md-typeset a:not(.headerlink):hover { text-decoration-color: currentcolor; }
+
+.md-nav__item--section > .md-nav__link, .md-nav--secondary .md-nav__title { color: var(--ara-ink-strong); }
+.md-nav__link--active, .md-nav__item .md-nav__link--active { font-weight: 600; }
+
+/* Callouts are blockquotes that open with Note, Important or Warning. */
+.md-typeset blockquote { margin-inline: 0; padding: .7rem 1rem; border: 1px solid var(--ara-line); border-left: 3px solid var(--ara-accent); border-radius: .7rem; background: var(--ara-surface); color: inherit; }
+.md-typeset blockquote > :first-child { margin-top: 0; }
+.md-typeset blockquote > :last-child { margin-bottom: 0; }
+
+/* Commands stand on night blue, like the terminal on the website. */
+.md-typeset pre > code { padding: .9rem 1.1rem; border-radius: .7rem; background-color: var(--ara-night); color: #d3deea; scrollbar-color: #4c6a88 transparent; }
+.md-typeset pre > code:hover { scrollbar-color: var(--ara-night-accent) transparent; }
+.md-typeset pre { --md-default-fg-color--lightest: #4c6a88; --md-accent-fg-color: var(--ara-night-accent); }
+.md-code__nav { background-color: transparent; }
+.md-code__button { color: #6f8fb0; }
+.md-typeset :not(pre) > code { border-radius: .3rem; }
+
+.md-typeset table:not([class]) { border: 1px solid var(--ara-line); border-radius: .7rem; background-color: var(--ara-surface); }
+.md-typeset table:not([class]) th { font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ara-accent-ink); }
+.md-typeset img { border-radius: .7rem; }
+
+/* "Back to top" and the footer --------------------------------------------- */
+
+.md-top { border-radius: 999px; background-color: var(--ara-surface); color: var(--ara-accent-ink); }
+.md-footer { border-top: 1px solid var(--ara-line); }
+html .md-footer-meta.md-typeset a { color: var(--ara-accent-ink); }
 
 /* "Last updated" line added to every page by hooks/last_updated.py. */
 .md-typeset .aramira-updated {
