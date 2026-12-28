@@ -1,0 +1,14 @@
+# sha256 hashes of the inline <script> blocks in the built site, for the
+# Content-Security-Policy that serves it (security-headers-docs.conf on
+# web-ara / via02; script-src).
+#
+# Both scripts come from Material for MkDocs and are the same on every page:
+#   sha256-/8wPdzX9...  the tab-anchor script (partials/javascripts/content.html)
+#   sha256-qHgLlCNp...  the __md_scope bootstrap (partials/javascripts/base.html),
+#                       fixed to /docs/ by extra.scope in mkdocs.yml
+#
+# The build fails (hooks/csp_hashes.py) when a page carries an inline script
+# that is not listed here, or when a hash here is used by no page. Update this
+# file and the nginx policy together.
+sha256-/8wPdzX9q0NNJXyA5lzsLojXFpkeaXVxhbfkUOQaWy8=
+sha256-qHgLlCNpZVY74il0eVwklAu9PGvJF/UDWiynm5M+aSI=
