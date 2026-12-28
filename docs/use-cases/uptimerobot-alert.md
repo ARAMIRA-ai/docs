@@ -20,7 +20,8 @@ Monitor is DOWN: Company website (https://www.example.com) - Reason: Connection 
 ## Why it is useful
 
 UptimeRobot tells you *that* something is down. ARAMIRA.ai helps you find out
-*why*. Through UptimeRobot's MCP server the agent can read the monitor, its
+*why*. ARAMIRA.ai connects to external MCP servers, so through UptimeRobot's
+MCP server the agent can read the monitor, its
 incident history and its response times by itself, so you do not have to copy
 them from the UptimeRobot dashboard. It then combines them with what it knows
 about your own infrastructure: logs, recent changes, and the servers and
@@ -77,14 +78,17 @@ UptimeRobot plan including Free. You approve read-only or full access when you
 connect, or you use an UptimeRobot API key (a read-only key allows read access
 only). See [UptimeRobot's MCP page](https://uptimerobot.com/mcp/).
 
+You start the investigation: paste or describe the alert in a conversation, as
+in the prompt above.
+
 <!-- TODO: Open points to confirm with Ales before publishing:
-  - Can ARAMIRA.ai connect to external (remote HTTP) MCP servers such as
-    UptimeRobot's? If yes: where it is configured, and which auth it supports
-    (browser sign-in vs Bearer API key; a VM without a browser likely needs the
-    API key). Add the steps to "Connect UptimeRobot".
-  - How an alert reaches ARAMIRA.ai: pasted by a user (as in the prompt above),
-    or automatically (UptimeRobot webhook or email into ARAMIRA.ai, a
-    schedule that polls open incidents)? If automatic, rewrite the prompt part.
+  - Confirmed 28 Dec 2026: ARAMIRA.ai connects to external MCP servers and calls
+    UptimeRobot's functions (recent release). Still open: where the MCP
+    connection is set up in ARAMIRA.ai, and which auth it supports (browser
+    sign-in vs Bearer API key). Add the steps to "Connect UptimeRobot".
+  - Confirmed 28 Dec 2026: today the user starts the investigation. Automatic
+    reaction to a new alert is being built; do not document it until released,
+    then add a section on it.
   - Which infrastructure data step 2 can use depends on the connected log
     sources; written as what a good investigation looks for, not as product
     capabilities.
