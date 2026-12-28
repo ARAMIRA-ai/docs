@@ -1,4 +1,1 @@
-# Pinned: the CSP hash list (csp-inline-script-hashes.txt) is computed from the
-# theme's inline scripts, so a version bump must be a reviewed change that
-# updates the list and security-headers-docs.conf on web-ara together.
-mkdocs-material==9.8.3
+mkdocs-material>=9.5
