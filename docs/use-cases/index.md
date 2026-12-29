@@ -14,6 +14,9 @@ as ideas for your own questions, or copy a prompt and adapt it.
 | [Investigate a UniFi IP address conflict](unifi-ip-address-conflict.md) | Paste a raw security event and get a root-cause investigation and a fix |
 | [Find a newly added IPMI / Supermicro device](find-new-ipmi-device.md) | Ask a plain question and get a list of new devices, with evidence and risk |
 | [Respond to an UptimeRobot alert](uptimerobot-alert.md) | Use UptimeRobot's MCP server to read the monitor and its history, then find the cause |
+| [Check the health of a Linux server](linux-health-check.md) | One sentence instead of twenty minutes of commands over SSH |
+| [Analyze a Red Hat sos report](sos-report-analysis.md) | Hours of reading a diagnostic bundle, done by the agent |
+| [Write an outage report as a PDF](outage-report-pdf.md) | Turn an investigation into a document for management |
 
 ## How the examples are written
 
