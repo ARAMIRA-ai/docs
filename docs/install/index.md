@@ -88,7 +88,7 @@ disk at 62 GiB while you install, and grow it afterwards.
 ### Network
 
 - **Internet access from the VM.** ARAMIRA.ai downloads its components and uses
-  its AI inference service from the first boot onward. A VM without outbound
+  its hosted AI models from the first boot onward. A VM without outbound
   internet access will not finish starting. If your firewall restricts outbound
   traffic, allow HTTPS (TCP port 443) to the hosts listed in
   [Network requirements](../reference/network.md), plus HTTP (TCP port 80)
