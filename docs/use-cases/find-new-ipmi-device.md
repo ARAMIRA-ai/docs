@@ -1,9 +1,9 @@
 ---
-title: Find a newly added IPMI / Supermicro device
+title: Find a newly added IPMI device
 description: Ask ARAMIRA.ai to spot a server management interface that just appeared on your network.
 ---
 
-# Find a newly added IPMI / Supermicro device
+# Find a newly added IPMI device
 
 ## The prompt
 
@@ -14,9 +14,11 @@ Find a new  IPMI / supermicro that has been just added to our network.
 ## Why it is useful
 
 A new baseboard management controller (BMC) is easy to miss and risky to
-leave alone. IPMI and Supermicro BMC interfaces often ship with default
+leave alone. IPMI interfaces, whether Supermicro IPMI, Dell iDRAC, HPE iLO,
+Lenovo XClarity or another vendor's, often ship with default
 credentials and old firmware, and they give full control of the server below
-the operating system. A one-line question saves you from going through DHCP
+the operating system. The prompt names Supermicro only as an example: any
+vendor's BMC is found the same way. A one-line question saves you from going through DHCP
 leases, switch tables and scan results by hand.
 
 ## What a good answer covers
@@ -26,9 +28,11 @@ leases, switch tables and scan results by hand.
 The agent looks for devices that appeared recently, for example in the last
 24 hours or since a time you give, in:
 
-- **DHCP leases**: new MAC addresses and hostnames. Supermicro BMCs often
-  announce hostnames that start with `SMC` or contain the MAC address.
-- **MAC vendor (OUI)**: the MAC prefix registered to Super Micro Computer, Inc.
+- **DHCP leases**: new MAC addresses and hostnames. BMCs often announce
+  telling hostnames, for example Supermicro BMCs start with `SMC` and Dell
+  iDRACs with `idrac-`.
+- **MAC vendor (OUI)**: MAC prefixes registered to server makers, such as
+  Super Micro Computer, Dell, Hewlett Packard Enterprise or Lenovo.
 - **Network events**: "new client connected" or "new device" events from
   switches, Wi-Fi controllers or the firewall.
 - **Traffic**: connections to typical BMC ports: UDP 623 (IPMI/RMCP), TCP 443
@@ -39,7 +43,7 @@ The agent looks for devices that appeared recently, for example in the last
 For each candidate, the answer shows the evidence: IP address, MAC address and
 vendor, hostname, switch port or VLAN, first-seen time, and which ports it
 answers on. Matching on vendor alone is not enough, because the server's own
-network cards also carry a Supermicro MAC prefix.
+network cards carry the same vendor's MAC prefix.
 
 ### 3. Assess the risk
 
