@@ -1,9 +1,9 @@
 ---
-title: Investigate a UniFi IP address conflict
-description: Paste a raw UniFi CEF event and let ARAMIRA.ai find which devices share an IP address, and why.
+title: Investigate an IP address conflict
+description: Paste a raw network event and let ARAMIRA.ai find which devices share an IP address, and why.
 ---
 
-# Investigate a UniFi IP address conflict
+# Investigate an IP address conflict
 
 ## The prompt
 
@@ -23,6 +23,11 @@ ARAMIRA.ai to decode the event, pull the surrounding context and come back with
 a likely cause and a concrete fix. An IP address conflict is a typical "small
 but annoying" incident: it causes intermittent outages that are hard to trace
 by hand, because the symptom moves between two devices.
+
+The event in the prompt comes from Ubiquiti UniFi, but that is only an
+example. The same works with an IP conflict reported by any other source, such
+as a Cisco, MikroTik or Fortinet device, a Windows or ISC DHCP server, or the
+operating system of the affected machine, in CEF, syslog or any other format.
 
 ## What a good answer covers
 

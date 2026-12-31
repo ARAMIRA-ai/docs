@@ -63,7 +63,7 @@ nav:
       - Library: guide/library.md
   - Use cases:
       - What you can ask ARAMIRA.ai: use-cases/index.md
-      - Investigate a UniFi IP address conflict: use-cases/unifi-ip-address-conflict.md
+      - Investigate an IP address conflict: use-cases/unifi-ip-address-conflict.md
       - Find a newly added IPMI device: use-cases/find-new-ipmi-device.md
       - Respond to an UptimeRobot alert: use-cases/uptimerobot-alert.md
       - Check the health of a Linux server: use-cases/linux-health-check.md
