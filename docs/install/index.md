@@ -92,7 +92,13 @@ disk at 62 GiB while you install, and grow it afterwards.
   internet access will not finish starting. If your firewall restricts outbound
   traffic, allow HTTPS (TCP port 443) to the hosts listed in
   [Network requirements](../reference/network.md), plus HTTP (TCP port 80)
-  for operating system updates. An outbound proxy is not supported yet.
+  for operating system updates. The VM connects to these hosts directly; support
+  for an outbound proxy is planned.
+
+    For networks without internet access we build an island installation that
+    runs entirely on your premises, including the AI models and the GPU hardware
+    for them. It is not a download: write to
+    [support@aramira.ai](mailto:support@aramira.ai).
 
 - **Reachable from your users.** The VM's address is opened in a browser by the
   administrator and later by every user, so the VM must sit on a network those

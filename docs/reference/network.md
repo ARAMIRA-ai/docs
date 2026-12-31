@@ -30,8 +30,9 @@ mirrors use plain **HTTP on TCP port 80**. Allow these hosts:
 | Operating system updates | `archive.ubuntu.com`, `cz.archive.ubuntu.com`, `sk.archive.ubuntu.com`, `at.archive.ubuntu.com` | 80 |
 | Operating system security updates | `security.ubuntu.com` | 80 |
 
-ARAMIRA.ai needs a direct connection to these hosts. The VM itself cannot use
-an outbound proxy server yet; support is planned for a future release.
+The VM connects to these hosts directly; support for an outbound proxy server
+is planned for a future release. Networks without internet access need an island
+installation, see [Requirements](../install/index.md#network).
 
 <!-- TODO (Ales): list confirmed from the product code (Dec 2026). Removed rcr.teskalabs.com, the Docker Hub hosts, asabwebui.z16... and lmio.blob... (not used by the shipped VM). The asab-maestro-library descriptors were not reviewed: confirm no image there comes from Docker Hub. -->
 
@@ -44,6 +45,14 @@ or web pages it reads. Allow those connections from the VM's address as well,
 in line with what you want ARAMIRA.ai to reach. See
 [Describe your infrastructure](../first-run/infrastructure.md) for how to give
 the agent access.
+
+## Where the AI models run
+
+The VM sends its requests for our hosted AI models only to the AI inference
+host above. The models run in the European Union, mainly on our own AI cluster.
+On the Free and Team plans, requests can also be handled by other EU providers
+when our cluster runs short of capacity. If you connect your own models,
+requests for them go to the address you set.
 
 ## Basic network services
 

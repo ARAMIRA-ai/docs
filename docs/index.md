@@ -6,8 +6,9 @@ description: Start here to install, set up and run ARAMIRA.ai.
 # ARAMIRA.ai documentation
 
 ARAMIRA.ai is an AIOps platform: an AI agent that knows your IT infrastructure,
-investigates incidents and does routine operations work. It runs as a virtual
-machine in your own infrastructure, and your team uses it from a web browser.
+investigates incidents, fixes problems and does routine operations work, such as
+installing and reconfiguring systems. It runs as a virtual machine in your own
+infrastructure, and your team uses it from a web browser.
 
 ARAMIRA.ai is delivered as a ready-to-run virtual machine. You download one disk
 image, start it on your hypervisor, and finish the setup in a web browser.
