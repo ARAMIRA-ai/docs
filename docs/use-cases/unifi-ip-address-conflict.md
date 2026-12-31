@@ -18,7 +18,7 @@ CEF:0|Ubiquiti|UniFi Network|11.1.61|539|Device IP Address Conflict|8|UNIFIcateg
 ## Why it is useful
 
 You do not need to explain anything. A one-word instruction and a raw event,
-copied straight from a SIEM, a syslog viewer or an alert email, are enough for
+copied straight from a console, a syslog viewer or an alert email, are enough for
 ARAMIRA.ai to decode the event, pull the surrounding context and come back with
 a likely cause and a concrete fix. An IP address conflict is a typical "small
 but annoying" incident: it causes intermittent outages that are hard to trace
@@ -108,7 +108,7 @@ What the agent can look at depends on what you connected:
   and public documentation it can fetch from the web, for example the UniFi
   documentation. It cannot search past events: ARAMIRA.ai does not collect
   logs itself.
-- **With TeskaLabs LogMan.io connected**, the agent can search the history of
+- **With LogMan.io connected**, the agent can search the history of
   events (step 3) in LogMan.io. This needs a LogMan.io API key in the `lmio`
   share, see [API keys](../first-run/infrastructure.md#api-keys).
 - **With access to your UniFi controller or devices**, the agent can look up

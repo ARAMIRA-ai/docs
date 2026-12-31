@@ -29,10 +29,11 @@ the `ai-user` role can use sandboxes.
 | Mode | In the list | Internet access |
 |---|---|---|
 | NAT (default) | `NAT` | Open: the sandbox can connect to anything the VM can reach, including your internal network |
-| Restricted | `Restricted` | Only through ARAMIRA.ai's egress gateway, which filters the connections. Private address ranges are blocked. |
+| Restricted (in development) | `Restricted` | Meant to go only through ARAMIRA.ai's egress gateway, which filters the connections, with private address ranges blocked |
 
-To create a restricted sandbox, open the **New Sandbox** drop-down and choose
-**New Restricted Sandbox**.
+The **New Sandbox** drop-down already offers **New Restricted Sandbox**, but the
+restricted mode is still in development. Do not rely on it to control where the
+agent connects. For now, use your own firewall to limit what the VM can reach.
 
 <!-- TODO (Ales): what the restricted mode allows by default (the gateway allowlist), and when users should pick it. -->
 

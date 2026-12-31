@@ -130,7 +130,7 @@ skills for these systems:
 
 | System | Share | File |
 |---|---|---|
-| TeskaLabs LogMan.io | `lmio` | `/workspace/lmio/<instance>.json` with `BASE_URL` and `API_KEY`. The key value starts with `ApiKey `. Dots in the host name become hyphens: `app.example.com` is `app-example-com.json`. |
+| LogMan.io | `lmio` | `/workspace/lmio/<instance>.json` with `BASE_URL` and `API_KEY`. The key value starts with `ApiKey `. Dots in the host name become hyphens: `app.example.com` is `app-example-com.json`. |
 | GitLab | `gitlab` | `/workspace/gitlab/<instance>.cfg`, a `python-gitlab` configuration with `url` and `private_token` |
 | GitHub | `github` | Ask the agent which file the GitHub skill expects |
 
