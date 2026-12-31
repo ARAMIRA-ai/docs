@@ -26,6 +26,27 @@ would otherwise do in front of the machine: get into the firmware setup, boot
 the installer and answer its questions. Once the OS is up, the agent continues
 over SSH as usual.
 
+## How ARAMIRA.ai works with the KVM
+
+ARAMIRA.ai connects to the KVM through an MCP server. For JetKVM, the MCP
+server gives the agent tools to:
+
+| What | Tools |
+|---|---|
+| See the screen | `screenshot`, `zoom` (a closer look at part of the screen, for small text) |
+| Use the mouse | `click`, `move_mouse`, `drag`, `scroll` |
+| Use the keyboard | `type_text`, `paste_text`, `press_key`, `copy_text` |
+| Control the machine | `power` |
+| Boot from an image | `mount_image`, `unmount_image` |
+| Text consoles | `terminal`, `serial` |
+
+The agent works in a loop: take a screenshot, decide what to do, press keys or
+click, and take another screenshot to check the result.
+
+While the agent works, the JetKVM web page shows an **Agent has control**
+banner, so anyone watching knows that the agent is at the console. Press
+**Take control** in that banner to take over at any moment.
+
 ## What a good answer covers
 
 ### 1. Prepare
@@ -64,14 +85,21 @@ over SSH as usual.
   tell me what is wrong."
 - "Update the BIOS settings on this machine to boot from the network."
 
-<!-- TODO: Unconfirmed, ask Ales before publishing:
+<!-- TODO: Confirmed from Ales's test screenshots (31 Dec 2026): MCP server
+  "jetkvm" with the 15 tools above, registered from the Library as
+  /AI/MCP/jetkvm.json; JetKVM shows "Agent has control" + "Take control"; the
+  agent reached the Ubuntu Server installer's storage configuration with new
+  /, /boot, /boot/efi and swap partitions. Not yet shown: a finished install.
+  Screenshots not used on the page: they show internal addresses, disk serial
+  numbers and LogMan.io/TeskaLabs branding.
+  Unconfirmed, ask Ales before publishing:
   - The example prompt is a draft by Claude; replace it with a real one.
   - Has Ales actually done this with ARAMIRA.ai? Which steps worked (firmware,
     installer, virtual media)?
-  - How the agent connects to the KVM: JetKVM web UI, its API, SSH (developer
-    mode), something else? From the sandbox? Which credentials, stored where?
-    (The built-in browser is headless and read-only, so probably not via it.)
-  - How the agent "sees" the screen (screenshots and a vision model?) and types.
+  - Where does the jetkvm MCP server come from (JetKVM, a community project,
+    TeskaLabs)? How is it set up and where is the KVM's credential/token
+    stored? Link the "add an MCP server" page once it exists.
+  - Did the installation finish, and did the machine come up on SSH?
   - Which other network KVMs work (PiKVM, BMC/IPMI consoles)?
   - Does the agent ask before erasing a disk, or only if tool-call approvals are
     on? Step 1 must match.
