@@ -67,7 +67,7 @@ nav:
       - Find a newly added IPMI device: use-cases/find-new-ipmi-device.md
       - Respond to an UptimeRobot alert: use-cases/uptimerobot-alert.md
       - Check the health of a Linux server: use-cases/linux-health-check.md
-      - Analyze a Red Hat sos report: use-cases/sos-report-analysis.md
+      - Analyze a Linux server diagnostic report: use-cases/sos-report-analysis.md
       - Write an outage report as a PDF: use-cases/outage-report-pdf.md
       - Install an OS through a network KVM: use-cases/network-kvm-os-install.md
   - Reference:
