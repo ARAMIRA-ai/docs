@@ -9,7 +9,6 @@ site_description: Install, set up and run ARAMIRA.ai, the AIOps agent that runs 
 # `mkdocs build`, so they never reach www.aramira.ai/docs/. Remove a line
 # here (and add the page back to nav) once the page is complete.
 draft_docs: |
-  use-cases/network-kvm-os-install.md
   guide/maintenance.md
 
 hooks:
@@ -70,6 +69,7 @@ nav:
       - Check the health of a Linux server: use-cases/linux-health-check.md
       - Analyze a Red Hat sos report: use-cases/sos-report-analysis.md
       - Write an outage report as a PDF: use-cases/outage-report-pdf.md
+      - Install an OS through a network KVM: use-cases/network-kvm-os-install.md
   - Reference:
       - Network requirements: reference/network.md
       - Expand the disk: reference/storage.md

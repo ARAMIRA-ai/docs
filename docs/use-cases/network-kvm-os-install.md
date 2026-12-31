@@ -47,6 +47,33 @@ While the agent works, the JetKVM web page shows an **Agent has control**
 banner, so anyone watching knows that the agent is at the console. Press
 **Take control** in that banner to take over at any moment.
 
+## Set up the JetKVM MCP server
+
+Add the JetKVM MCP server to the ARAMIRA.ai Library as `/AI/MCP/jetkvm.json`.
+Set the URL to your JetKVM's address and the bearer token to the one from your
+JetKVM:
+
+```json
+{
+    "mcpServers": {
+        "jetkvm": {
+            "url": "http://<JetKVM IP address>/api/mcp",
+            "headers": {
+                "Authorization": "Bearer <from JetKVM>"
+            },
+            "description": "JetKVM KVM-over-IP console controlling the attached computer through screen, keyboard and mouse. Start with screenshot; coordinates are pixels in the returned screenshot image. terminal, paste_text and copy_text need OS Services on the target; power needs an active ATX or DC extension."
+        }
+    }
+}
+```
+
+The `description` tells the agent how to use the device. Keep it: it explains
+that some tools need extra hardware or software on the JetKVM side.
+
+> **Note** `terminal`, `paste_text` and `copy_text` need OS Services on the
+> target machine, and `power` needs a JetKVM ATX or DC extension. Without them,
+> the agent still works through the screen, keyboard and mouse.
+
 ## What a good answer covers
 
 ### 1. Prepare
@@ -85,23 +112,8 @@ banner, so anyone watching knows that the agent is at the console. Press
   tell me what is wrong."
 - "Update the BIOS settings on this machine to boot from the network."
 
-<!-- TODO: Confirmed from Ales's test screenshots (31 Dec 2026): MCP server
-  "jetkvm" with the 15 tools above, registered from the Library as
-  /AI/MCP/jetkvm.json; JetKVM shows "Agent has control" + "Take control"; the
-  agent reached the Ubuntu Server installer's storage configuration with new
-  /, /boot, /boot/efi and swap partitions. Not yet shown: a finished install.
-  Screenshots not used on the page: they show internal addresses, disk serial
-  numbers and LogMan.io/TeskaLabs branding.
-  Unconfirmed, ask Ales before publishing:
-  - The example prompt is a draft by Claude; replace it with a real one.
-  - Has Ales actually done this with ARAMIRA.ai? Which steps worked (firmware,
-    installer, virtual media)?
-  - Where does the jetkvm MCP server come from (JetKVM, a community project,
-    TeskaLabs)? How is it set up and where is the KVM's credential/token
-    stored? Link the "add an MCP server" page once it exists.
-  - Did the installation finish, and did the machine come up on SSH?
-  - Which other network KVMs work (PiKVM, BMC/IPMI consoles)?
-  - Does the agent ask before erasing a disk, or only if tool-call approvals are
-    on? Step 1 must match.
-  - Ideally replace this sketch with a real (redacted) answer from ARAMIRA.ai.
--->
+<!-- TODO: Confirmed by Ales 31 Dec 2026: the agent finished an Ubuntu Server
+  install through JetKVM. The prompt above is Claude's example (Ales: the prompt
+  is not important). Open: where in the JetKVM UI the bearer token is created;
+  whether the agent asks before erasing a disk (step 1); link the general
+  "add an MCP server" page once it exists. -->
