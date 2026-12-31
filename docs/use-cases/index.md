@@ -17,7 +17,10 @@ as ideas for your own questions, or copy a prompt and adapt it.
 | [Check the health of a Linux server](linux-health-check.md) | One sentence instead of twenty minutes of commands over SSH |
 | [Analyze a Red Hat sos report](sos-report-analysis.md) | Hours of reading a diagnostic bundle, done by the agent |
 | [Write an outage report as a PDF](outage-report-pdf.md) | Turn an investigation into a document for management |
+
+<!-- DRAFT: add back when JetKVM is confirmed (Ales testing, 31 Dec 2026):
 | [Install an operating system through a network KVM](network-kvm-os-install.md) | Console work on a machine with no OS yet, through a KVM such as JetKVM |
+-->
 
 ## How the examples are written
 
