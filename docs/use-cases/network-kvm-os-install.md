@@ -49,9 +49,19 @@ banner, so anyone watching knows that the agent is at the console. Press
 
 ## Set up the JetKVM MCP server
 
-Add the JetKVM MCP server to the ARAMIRA.ai Library as `/AI/MCP/jetkvm.json`.
-Set the URL to your JetKVM's address and the bearer token to the one from your
-JetKVM:
+First, create a token on the JetKVM:
+
+1. In the JetKVM web interface, open **Settings > Access > Agents and API**.
+2. Turn on **Allow agents and API access**.
+3. Select **Connect an agent** and copy the token it gives you.
+
+ARAMIRA.ai then appears in the list of connected agents on the same page,
+with the time it was last active. Select **Revoke** there to cut its access at
+any time.
+
+Then add the JetKVM MCP server to the ARAMIRA.ai Library as
+`/AI/MCP/jetkvm.json`. Set the URL to your JetKVM's address and the bearer
+token to the one you copied:
 
 ```json
 {
@@ -114,6 +124,7 @@ that some tools need extra hardware or software on the JetKVM side.
 
 <!-- TODO: Confirmed by Ales 31 Dec 2026: the agent finished an Ubuntu Server
   install through JetKVM. The prompt above is Claude's example (Ales: the prompt
-  is not important). Open: where in the JetKVM UI the bearer token is created;
+  is not important). Token: JetKVM Settings > Access > Agents and API (Ales's screenshot 31 Dec;
+  'Connect an agent' assumed to show the token, check). Open:
   whether the agent asks before erasing a disk (step 1); link the general
   "add an MCP server" page once it exists. -->
